@@ -156,8 +156,20 @@ header. Not on a phone, where two stacked titles would take too much of the scre
 - **Other projects**, in their order of importance: compact cards, without a large card, with
   the context, the role, the date, then the skills and the stack under their own headings.
 
-Next: a filter by technology at the top of the page. No detailed page per project (choice of
-Daniel, 27.11.2026): the large cards are enough, and get the project image and screenshots with
+**Filters** (choices of Daniel, 28.11.2026), on the right of the title, under it below about
+960 px: five compact buttons (15 px text), Language, Frameworks and libraries, Database, Infra
+and DevOps, Domain. Each opens a panel with a search field (the typed letters marked on the
+name tint) and its values with checkboxes: the values shared by at least two projects first,
+the most shared first, a thin line, then the others in alphabetical order. The number next to
+a value is the number of projects left if it were chosen with the other filters; a value that
+would leave none is greyed out. Within one list the values add up, between lists they
+combine. Under the title: a tag per chosen value (removed with its cross), "2 projets sur 12"
+and "Tout effacer". The choice is in the address (`/projets/?langage=python&domaine=web`,
+`/en/projects/?language=python&domain=web`) and follows a language switch. The values are
+chosen by hand per project (`filters` in `data/career`), not taken from the stack. Hidden
+without JavaScript, where every project is shown.
+
+No detailed page per project (choice of Daniel, 27.11.2026): the large cards are enough, and get the project image and screenshots with
 the media.
 
 ### About and privacy pages

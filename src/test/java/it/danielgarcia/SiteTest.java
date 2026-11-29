@@ -61,10 +61,10 @@ class SiteTest {
 
     @ParameterizedTest
     @CsvSource({
-            "/projets/,     fr",
-            "/en/projects/, en"
+            "/projets/,     fr, langage,  language",
+            "/en/projects/, en, language, langage"
     })
-    void projectsPage(String path, String language) {
+    void projectsPage(String path, String language, String param, String otherParam) {
         given().get(path).then()
                 .statusCode(200)
                 .body(containsString("<html lang=\"" + language + "\">"))
@@ -72,7 +72,11 @@ class SiteTest {
                 .body(containsString("id=\"featured-projects\""))
                 .body(containsString("id=\"project-marketech\""))
                 .body(containsString("id=\"other-projects\""))
-                .body(containsString("id=\"project-projet-bi-covid\""));
+                .body(containsString("id=\"project-projet-bi-covid\""))
+                .body(containsString("class=\"project-filters\""))
+                .body(containsString("data-param=\"" + param + "\" data-other-param=\"" + otherParam + "\""))
+                .body(containsString("data-language=\"python typescript\""))
+                .body(containsString("class=\"filter-separator\""));
     }
 
     @ParameterizedTest

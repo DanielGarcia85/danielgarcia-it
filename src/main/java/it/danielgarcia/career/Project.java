@@ -25,8 +25,9 @@ import java.util.List;
  * @param repository  the address of the public source code, or {@code null} if it is not public
  * @param download    the address of the installer or executable to download, or {@code null} if there is none
  * @param play        the address of a version that plays in the browser, or {@code null} if there is none
+ * @param filters     the values of the project in the filters of the projects page, or {@code null} for none
  */
-public record Project(String id, String title, String frame, String client, String role, String completed, String grade, boolean featured, String summary, String description, List<String> highlights, List<String> skills, List<String> stack, String site, String repository, String download, String play) {
+public record Project(String id, String title, String frame, String client, String role, String completed, String grade, boolean featured, String summary, String description, List<String> highlights, List<String> skills, List<String> stack, String site, String repository, String download, String play, ProjectFilters filters) {
     /**
      * Checks that the month is a valid ISO month and that every address starts with https://,
      * so that a wrong date or a broken link fails the build.
@@ -37,6 +38,26 @@ public record Project(String id, String title, String frame, String client, Stri
         checkAddress(id, "repository", repository);
         checkAddress(id, "download", download);
         checkAddress(id, "play", play);
+    }
+
+    /**
+     * Returns the values of the project in the filters, empty lists if it has none.
+     *
+     * @return the values of the project in each filter
+     */
+    public ProjectFilters filtersOrNone() {
+        return filters == null ? ProjectFilters.NONE : filters;
+    }
+
+    /**
+     * Returns the values of the project in one filter, as written in the address of the
+     * page and separated by spaces, for the data attributes of its card.
+     *
+     * @param key one of {@link ProjectFilters#KEYS}
+     * @return the address words of its values, separated by spaces, possibly empty
+     */
+    public String filterSlugs(String key) {
+        return String.join(" ", filtersOrNone().values(key).stream().map(Filter::slug).toList());
     }
 
     /**

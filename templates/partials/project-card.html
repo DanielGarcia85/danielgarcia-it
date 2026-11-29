@@ -14,10 +14,12 @@
   second one. Every card shows the links of its project: Code, Site, Play
   (a version in the browser, field play) and Download. A link appears only
   when its address is in the data: never a button that leads nowhere.
+  The data attributes give the values of the project in each filter of the
+  projects page, as written in its address (web/project-filters.js).
   Style: web/_cards.scss.
 !}
 {#let t=cdi:i18n.get(page.data.lang)}
-<article class="card" aria-labelledby="project-{project.id}">
+<article class="card" aria-labelledby="project-{project.id}" data-language="{project.filterSlugs('language')}" data-framework="{project.filterSlugs('framework')}" data-database="{project.filterSlugs('database')}" data-infra="{project.filterSlugs('infra')}" data-domain="{project.filterSlugs('domain')}">
   <h3 id="project-{project.id}">{project.title}</h3>
   {project.summary.markdownify}
   {#if !project.featured}

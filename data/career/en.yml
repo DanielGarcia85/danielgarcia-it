@@ -11,6 +11,9 @@
 # technology or a tool* on a tint (in a description, its first mention; in a
 # list, in each item), `a name from the code` in a frame. Not too much: only
 # what shows a skill.
+# The filters of a project are its values in the filters of the projects page,
+# chosen by hand: the same in both files, except the domains, translated and in
+# the same order, since a value is matched to its translation by its place.
 
 profile:
   - "I have been working in IT for more than ten years. I progressed to system and network administration, then went back to studying to move into software engineering, alongside an IT support position at the University of Geneva."
@@ -491,6 +494,12 @@ projects:
       - "Linux"
       - "restic"
       - "Scrum"
+    filters:
+      language: ["Python", "TypeScript"]
+      framework: ["Django", "Django REST Framework", "django-allauth", "Channels", "Vue", "Vue Router", "Vue I18n", "Vite"]
+      database: ["PostgreSQL", "Redis"]
+      infra: ["Docker", "CI/CD", "VPS", "Nginx", "Linux", "restic"]
+      domain: ["Web", "REST API", "Real time"]
     stack:
       - "Python"
       - "Django"
@@ -543,6 +552,12 @@ projects:
       - "Caddy"
       - "GitHub Actions"
       - "Linux"
+    filters:
+      language: ["Python"]
+      framework: ["Haystack", "Ollama", "Trafilatura", "Streamlit", "RAGAS"]
+      database: ["Chroma"]
+      infra: ["Docker", "CI/CD", "VPS", "Caddy", "Linux"]
+      domain: ["AI", "Web"]
     stack:
       - "Python"
       - "Haystack"
@@ -594,6 +609,12 @@ projects:
       - "MariaDB"
       - "SQL"
       - "Git"
+    filters:
+      language: ["Python"]
+      framework: ["CustomTkinter", "pydicom", "xlwings", "python-docx", "openpyxl", "pytest"]
+      database: ["SQLite", "MariaDB"]
+      infra: ["Docker", "CI/CD", "PyInstaller", "Inno Setup", "Wine"]
+      domain: ["Desktop application", "Medical imaging"]
     stack:
       - "Python"
       - "CustomTkinter"
@@ -633,6 +654,12 @@ projects:
       - "Game design"
       - "Object-oriented programming"
       - "Trello"
+    filters:
+      language: ["C#"]
+      framework: ["Unity", "TextMeshPro"]
+      database: []
+      infra: []
+      domain: ["Video game"]
     stack:
       - "Unity"
       - "C#"
@@ -666,6 +693,12 @@ projects:
       - "Laravel"
       - "C#"
       - ".NET"
+    filters:
+      language: ["PHP", "C#"]
+      framework: ["Laravel", "Laravel Sanctum", "spatie/laravel-permission", ".NET", "WinForms", "Newtonsoft.Json"]
+      database: ["MySQL"]
+      infra: []
+      domain: ["REST API", "Desktop application"]
     stack:
       - "PHP"
       - "Laravel"
@@ -695,6 +728,12 @@ projects:
       - "Dimensional modelling"
       - "OLAP"
       - "SQL"
+    filters:
+      language: ["SQL"]
+      framework: ["Pentaho Data Integration", "Analysis Services", "Excel"]
+      database: ["Oracle"]
+      infra: []
+      domain: ["Data and BI"]
     stack:
       - "Pentaho Data Integration"
       - "Oracle Database"
@@ -716,6 +755,12 @@ projects:
       - "SAP"
       - "Database modelling"
       - "Entry screen design"
+    filters:
+      language: ["ABAP"]
+      framework: ["SAP"]
+      database: []
+      infra: []
+      domain: ["ERP"]
     stack:
       - "SAP GUI"
       - "ABAP"
@@ -735,6 +780,12 @@ projects:
       - "Data analysis"
       - "Data visualisation"
       - "Query optimisation"
+    filters:
+      language: ["SQL"]
+      framework: ["Dune Analytics"]
+      database: []
+      infra: []
+      domain: ["Data and BI", "Blockchain"]
     stack:
       - "Dune Analytics"
       - "DuneSQL (Trino)"
@@ -756,6 +807,12 @@ projects:
       - "WCAG audit"
       - "Interviewing"
       - "Corporate digital responsibility"
+    filters:
+      language: []
+      framework: ["Lighthouse", "WAVE"]
+      database: []
+      infra: []
+      domain: ["Accessibility"]
     stack:
       - "Google Lighthouse"
       - "WAVE"
@@ -775,6 +832,12 @@ projects:
       - "Business process analysis"
       - "SWOT analysis"
       - "Profitability analysis"
+    filters:
+      language: []
+      framework: ["Camunda Modeler"]
+      database: []
+      infra: []
+      domain: ["Business processes"]
     stack:
       - "Camunda Modeler"
       - "draw.io"
@@ -794,6 +857,12 @@ projects:
       - "Data protection (Swiss FADP)"
       - "Record of processing activities"
       - "Legal analysis"
+    filters:
+      language: []
+      framework: []
+      database: []
+      infra: []
+      domain: ["Data protection"]
     stack: []
 
   - id: "recherche-lpd-entreprise"
@@ -811,6 +880,12 @@ projects:
       - "Data protection (Swiss FADP)"
       - "Interviewing"
       - "Risk analysis"
+    filters:
+      language: []
+      framework: []
+      database: []
+      infra: []
+      domain: ["Data protection"]
     stack: []
 
 skillGroups:
@@ -908,3 +983,31 @@ languages:
 
   - name: "English"
     level: "professional working proficiency"
+
+# Filters of the projects page, in display order. key: the field of the
+# filters of each project; param: its name in the address of the page.
+filters:
+  - key: "language"
+    label: "Language"
+    param: "language"
+    search: "Search languages…"
+
+  - key: "framework"
+    label: "Frameworks and libraries"
+    param: "framework"
+    search: "Search frameworks…"
+
+  - key: "database"
+    label: "Database"
+    param: "database"
+    search: "Search databases…"
+
+  - key: "infra"
+    label: "Infra and DevOps"
+    param: "infra"
+    search: "Search tools…"
+
+  - key: "domain"
+    label: "Domain"
+    param: "domain"
+    search: "Search domains…"

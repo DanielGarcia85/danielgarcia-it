@@ -63,6 +63,18 @@ play: "Jouer"
 featuredProjects: "Projets principaux"
 otherProjects: "Autres projets"
 
+# Filters of the projects page: accessible name of the group, text when a search
+# finds nothing, button that removes every filter, start of the accessible name
+# of a filter tag, and the number of projects shown ({n} shown, {total} in all):
+# one project, none, several
+filters: "Filtrer les projets"
+filterNoResult: "Aucun résultat"
+filterClear: "Tout effacer"
+filterRemove: "Retirer le filtre"
+filterCountOne: "1 projet sur {total}"
+filterCountNone: "Aucun projet sur {total}"
+filterCountMany: "{n} projets sur {total}"
+
 # Link from the projects section of the home page to the projects page
 allProjects: "Voir tous les projets"
 allProjectsUrl: "/projets/"
