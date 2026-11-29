@@ -96,8 +96,10 @@
 
 /* ── Carousel ────────────────────────────────────────────────────────────── */
 
+/* The height of the large card under it, set by web/carousel.js; this is the
+   height of a large card taller than the window */
 dialog.carousel {
-  height: min(860px, 100% - 48px);
+  height: calc(100% - 48px);
   max-height: none;
   background: var(--console);
   border-color: var(--console-line);

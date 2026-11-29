@@ -184,7 +184,7 @@
             {#for slide in gallery.slides}
               <li hidden>
                 {#if slide.video}
-                  <video controls muted playsinline preload="none"{#if slide.poster} data-poster="{slide.poster}"{/if} aria-label="{slide.alt}"><source src="{slide.src}" type="video/webm"></video>
+                  <video controls playsinline preload="none"{#if slide.poster} data-poster="{slide.poster}"{/if} aria-label="{slide.alt}"><source src="{slide.src}" type="{slide.type}"></video>
                 {#else}
                   <a href="{slide.src}" target="_blank" rel="noopener"><img src="{slide.src}" alt="{slide.alt}" loading="lazy">{#include partials/new-tab /}</a>
                 {/if}

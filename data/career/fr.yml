@@ -736,7 +736,7 @@ projects:
         "01-nuit.webp": "Le niveau de nuit"
         "02-game-over.webp": "Fin de partie et score"
         "03-depart.webp": "Le départ, au-dessus de la prairie"
-        "04-partie.webm": "Une partie de 23 secondes, sans son"
+        "04-partie.webm": "Une partie de 23 secondes, avec le son"
     stack:
       - "Unity"
       - "C#"

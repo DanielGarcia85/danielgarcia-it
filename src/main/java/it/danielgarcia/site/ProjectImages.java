@@ -92,6 +92,15 @@ public class ProjectImages {
         public String thumbnail() {
             return poster != null ? poster : src;
         }
+
+        /**
+         * Returns the media type of a video, from the extension of its file.
+         *
+         * @return video/mp4 for an .mp4 file, video/webm otherwise
+         */
+        public String type() {
+            return src.endsWith(".mp4") ? "video/mp4" : "video/webm";
+        }
     }
 
     /**

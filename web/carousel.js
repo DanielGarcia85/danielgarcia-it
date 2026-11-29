@@ -1,9 +1,10 @@
 // web/carousel.js
 // danielgarcia.it — Carousel of the images of a project
 // ─────────────────────────────────────────────────────────────────────────────
-// The images and the videos are already in the HTML, hidden, in a dialog the
-// size of the large card: this script opens it from the button under the main
-// image, on the first of the other images, then shows one image at a time.
+// The images and the videos are already in the HTML, hidden, in a dialog
+// placed exactly over the large card, at its width and its height: this script
+// opens it from the button under the main image, on the first of the other
+// images, then shows one image at a time.
 // The arrows of the screen and of the keyboard go to the previous or the next
 // one, around the ends; a thumbnail goes to its image. Escape, the cross or a
 // click around it closes the carousel and leaves the large card open. A video
@@ -15,6 +16,7 @@ for (const button of document.querySelectorAll("button[aria-controls^='carousel-
   const slides = [...dialog.querySelectorAll(".carousel-slides > li")];
   const thumbs = [...dialog.querySelectorAll(".carousel-thumbs button")];
   const count = dialog.querySelector(".carousel-count");
+  const card = button.closest("dialog");
   let current = 0;
 
   const show = (index) => {
@@ -30,6 +32,11 @@ for (const button of document.querySelectorAll("button[aria-controls^='carousel-
     count.textContent = `${current + 1} / ${slides.length}`;
   };
 
+  // Exactly over the large card: same width by the CSS, same height from here
+  const fit = () => {
+    dialog.style.height = `${card.getBoundingClientRect().height}px`;
+  };
+
   button.addEventListener("click", () => {
     // The poster of a video is only set now, so that nothing loads before
     for (const video of dialog.querySelectorAll("video[data-poster]")) {
@@ -38,6 +45,13 @@ for (const button of document.querySelectorAll("button[aria-controls^='carousel-
     }
     show(1);
     dialog.showModal();
+    fit();
+  });
+
+  window.addEventListener("resize", () => {
+    if (dialog.open) {
+      fit();
+    }
   });
 
   dialog.querySelector(".carousel-previous").addEventListener("click", () => show(current - 1));
