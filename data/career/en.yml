@@ -734,7 +734,7 @@ projects:
         "01-nuit.webp": "The night level"
         "02-game-over.webp": "Game over and score"
         "03-depart.webp": "The start, above the meadow"
-        "04-partie.webm": "A 23-second game, with sound"
+        "04-partie.webm": "A game of SkyBurst"
     stack:
       - "Unity"
       - "C#"

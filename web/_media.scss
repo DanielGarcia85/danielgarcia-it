@@ -195,22 +195,21 @@ dialog.carousel::backdrop {
   height: 100%;
 }
 
+/* The link and the video fill the space left above the description; the image
+   fits in it whatever its proportions (a poster, a 4:3 game, a wide screen) */
 .carousel-slides a {
-  display: grid;
-  place-items: center;
+  display: block;
+  width: 100%;
+  height: 100%;
   min-height: 0;
 }
 
 .carousel-slides :is(img, video) {
-  max-width: 100%;
-  max-height: 100%;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
   object-fit: contain;
-  border: 1px solid var(--console-line);
-  background: var(--console);
-}
-
-.carousel-slides a > img {
-  max-height: 100%;
 }
 
 .carousel-slides p {
