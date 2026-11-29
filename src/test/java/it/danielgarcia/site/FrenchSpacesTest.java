@@ -1,5 +1,5 @@
-// src/test/java/it/danielgarcia/FrenchSpacesTest.java
-package it.danielgarcia;
+// src/test/java/it/danielgarcia/site/FrenchSpacesTest.java
+package it.danielgarcia.site;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 

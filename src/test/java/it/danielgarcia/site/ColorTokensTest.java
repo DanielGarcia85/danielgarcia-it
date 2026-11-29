@@ -1,5 +1,5 @@
-// src/test/java/it/danielgarcia/ColorTokensTest.java
-package it.danielgarcia;
+// src/test/java/it/danielgarcia/site/ColorTokensTest.java
+package it.danielgarcia.site;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 

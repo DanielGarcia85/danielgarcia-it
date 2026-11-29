@@ -12,7 +12,9 @@
   card; the technologies are cards in the look of the console of the home
   page. Paragraphs, list items and roles of technologies accept Markdown:
   **keywords** in bold, `code` for a command or a setting, *names* of
-  products, services and protocols. Style: web/_about.scss.
+  products, services and protocols. In a terminal line, %tests% and
+  %skipped% become the numbers of data/tests.yml (cdi:tests).
+  Style: web/_about.scss.
 !}
 {#let about=cdi:about.get(page.data.lang) t=cdi:i18n.get(page.data.lang)}
 <h1>{page.title}</h1>
@@ -53,10 +55,10 @@
       {#if section.terminal.folded}
         <details class="terminal">
           <summary>{t.terminal}</summary>
-          <pre class="console"><code>{#for line in section.terminal.output}<span class="terminal-{line.kind}">{#if line.kind == 'command'}<span class="console-prompt">$</span> {/if}{line.text}{#if line.comment}<span class="terminal-comment">{line.comment}</span>{/if}</span>{/for}</code></pre>
+          <pre class="console"><code>{#for line in section.terminal.output}<span class="terminal-{line.kind}">{#if line.kind == 'command'}<span class="console-prompt">$</span> {/if}{cdi:tests.fill(line.text)}{#if line.comment}<span class="terminal-comment">{line.comment}</span>{/if}</span>{/for}</code></pre>
         </details>
       {#else}
-        <pre class="console terminal"><code>{#for line in section.terminal.output}<span class="terminal-{line.kind}">{#if line.kind == 'command'}<span class="console-prompt">$</span> {/if}{line.text}{#if line.comment}<span class="terminal-comment">{line.comment}</span>{/if}</span>{/for}</code></pre>
+        <pre class="console terminal"><code>{#for line in section.terminal.output}<span class="terminal-{line.kind}">{#if line.kind == 'command'}<span class="console-prompt">$</span> {/if}{cdi:tests.fill(line.text)}{#if line.comment}<span class="terminal-comment">{line.comment}</span>{/if}</span>{/for}</code></pre>
       {/if}
     {/if}
     {#if section.id == 'source-code'}

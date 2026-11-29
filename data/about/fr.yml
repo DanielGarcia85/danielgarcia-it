@@ -133,7 +133,7 @@ sections:
       folded: true
       lines:
         - "$ ./mvnw clean verify"
-        - "[INFO] Tests run: 39, Failures: 0, Errors: 0, Skipped: 1"
+        - "[INFO] Tests run: %tests%, Failures: 0, Errors: 0, Skipped: %skipped%"
         - "[INFO] BUILD SUCCESS"
 
   - id: "server"

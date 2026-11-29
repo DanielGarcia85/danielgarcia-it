@@ -16,6 +16,8 @@
   when its address is in the data: never a button that leads nowhere.
   The data attributes give the values of the project in each filter of the
   projects page, as written in its address (web/project-filters.js).
+  In a highlight, %tests% and %skipped% become the numbers of
+  data/tests.yml (cdi:tests).
   Style: web/_cards.scss.
 !}
 {#let t=cdi:i18n.get(page.data.lang)}
@@ -98,7 +100,7 @@
           <h4>{t.highlights}</h4>
           <ul class="highlights">
             {#for highlight in project.highlights}
-              <li>{highlight.markdownify}</li>
+              <li>{cdi:tests.fill(highlight).markdownify}</li>
             {/for}
           </ul>
         </div>

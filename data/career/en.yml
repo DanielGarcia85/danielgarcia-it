@@ -520,6 +520,53 @@ projects:
     site: "https://marketech.ch"
     repository: "https://github.com/DanielGarcia85/MarkeTech"
 
+  - id: "danielgarcia-it"
+    title: "danielgarcia.it"
+    frame: "Personal project"
+    role: "Design, development, deployment and operation, on my own; *Claude* as a development assistant."
+    completed: "2026-11"
+    featured: true
+    summary: "This site: a bilingual CV and portfolio, generated as static pages by *Roq* on *Quarkus* (Java 25), tested on every build and deployed automatically to my server."
+    description: "My online CV and portfolio, in French and English, which I designed, built and put into production on my own. I chose a static site generator written in Java, *Roq* on *Quarkus*, to work in the ecosystem I am aiming for and to serve simple, fast pages, with no database. The content is kept apart from the code, every build runs the tests, and deployment is automatic, from the pull request to the server."
+    highlights:
+      - "**Static generator in Java**: *Roq* on *Quarkus*, *Qute* templates; all the content (career, projects, texts) lives in YAML files read by Java records, in French and English."
+      - "**Tests on every build**: the %tests% tests generate the whole site and check every page in both languages, the parity of the data and every internal link; a broken link blocks the release."
+      - "**Delivery**: mandatory pull request to `main`, *GitHub Actions* jobs, two-stage *Docker* image published on *ghcr.io* and pulled by the server on its own; every version stays available to roll back in one line."
+      - "**Server and accessibility**: *Infomaniak* VPS closed by default, HTTPS, strict security policy, encrypted backups with `restic`; site built for the keyboard and screen readers, with no tracker and no external resource."
+      - "The details of every choice are on the [About](/en/about/) page."
+    skills:
+      - "Java"
+      - "Quarkus"
+      - "Roq"
+      - "Qute"
+      - "Sass"
+      - "JUnit"
+      - "Maven"
+      - "Docker"
+      - "GitHub Actions"
+      - "Nginx"
+      - "Linux"
+      - "Web accessibility"
+    filters:
+      language: ["Java"]
+      framework: ["Quarkus", "Roq", "Qute", "Sass", "JUnit"]
+      database: []
+      infra: ["Docker", "CI/CD", "VPS", "Nginx", "Linux", "restic"]
+      domain: ["Web", "Accessibility"]
+    stack:
+      - "Java 25"
+      - "Quarkus"
+      - "Roq"
+      - "Qute"
+      - "Sass"
+      - "JUnit"
+      - "Docker"
+      - "GitHub Actions"
+      - "ghcr.io"
+      - "Nginx"
+      - "VPS Infomaniak"
+    repository: "https://github.com/DanielGarcia85/danielgarcia-it"
+
   - id: "ge-trouve"
     title: "Ge-Trouve"
     frame: "Bachelor thesis, HEG Geneva"

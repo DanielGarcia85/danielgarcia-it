@@ -1,5 +1,5 @@
-// src/test/java/it/danielgarcia/SiteTest.java
-package it.danielgarcia;
+// src/test/java/it/danielgarcia/site/SiteTest.java
+package it.danielgarcia.site;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.containsString;
@@ -76,6 +76,8 @@ class SiteTest {
                 .body(containsString("class=\"project-filters\""))
                 .body(containsString("data-param=\"" + param + "\" data-other-param=\"" + otherParam + "\""))
                 .body(containsString("data-language=\"python typescript\""))
+                .body(containsString("id=\"details-danielgarcia-it\""))
+                .body(not(containsString("%tests%")))
                 .body(containsString("class=\"filter-separator\""));
     }
 
@@ -93,7 +95,10 @@ class SiteTest {
                 .body(containsString("id=\"delivery\""))
                 .body(containsString("id=\"backups\""))
                 .body(containsString("id=\"source-code\""))
-                .body(containsString("<details class=\"terminal\">"));
+                .body(containsString("<details class=\"terminal\">"))
+                .body(containsString("Tests run: "))
+                .body(not(containsString("%tests%")))
+                .body(not(containsString("%skipped%")));
     }
 
     @ParameterizedTest
