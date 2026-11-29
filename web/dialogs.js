@@ -7,6 +7,8 @@
 // click on the dimmed page around it closes it too. It also tells the CSS
 // where the facts column must stop: once its last button is in view, at the
 // bottom of the card, or under the header if the whole column fits there.
+// An address that ends with the name of a project (/projets/#ge-trouve) opens
+// its large card when the page loads.
 
 // Where the facts column stops, measured in the dialog, which is what scrolls
 const placeFacts = (dialog) => {
@@ -52,4 +54,11 @@ for (const button of document.querySelectorAll("button[aria-controls^='details-'
     }
     open();
   });
+}
+
+// The large card named in the address, if any
+const named = location.hash && document.getElementById(`details-${decodeURIComponent(location.hash.slice(1))}`);
+if (named instanceof HTMLDialogElement) {
+  named.showModal();
+  placeFacts(named);
 }

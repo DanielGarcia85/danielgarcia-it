@@ -14,6 +14,9 @@
 # The filters of a project are its values in the filters of the projects page,
 # chosen by hand: the same in both files, except the domains, translated and in
 # the same order, since a value is matched to its translation by its place.
+# The media of a project describe its images, which are files in
+# public/images/projets/<id>/: main for principale.webp, carousel for each file
+# of carrousel/, by name. Every image there needs its description, in both files.
 
 profile:
   - "Je travaille dans l’informatique depuis plus de dix ans. J’ai évolué jusqu’à l’administration des systèmes et des réseaux, puis j’ai repris mes études pour me réorienter vers l’ingénierie logicielle, en parallèle d’un poste en support informatique à l’Université de Genève."
@@ -500,6 +503,12 @@ projects:
       database: ["PostgreSQL", "Redis"]
       infra: ["Docker", "CI/CD", "VPS", "Nginx", "Linux", "restic"]
       domain: ["Web", "API REST", "Temps réel"]
+    media:
+      main: "Accueil de MarkeTech : offres d’emploi, filtres de recherche et avis des utilisateurs"
+      carousel:
+        "01-candidatures.webp": "Candidatures reçues par un employeur, avec CV, lettre et boutons Accepter ou Refuser"
+        "02-conversation.webp": "Conversation entre une candidate et un employeur, avec un rendez-vous proposé"
+        "03-calendrier.webp": "Calendrier des rendez-vous de l’employeur, vue du mois"
     stack:
       - "Python"
       - "Django"
@@ -553,6 +562,8 @@ projects:
       database: []
       infra: ["Docker", "CI/CD", "VPS", "Nginx", "Linux", "restic"]
       domain: ["Web", "Accessibilité"]
+    media:
+      main: "Accueil de danielgarcia.it : profil, liens et début de la liste des projets"
     stack:
       - "Java 25"
       - "Quarkus"
@@ -605,6 +616,12 @@ projects:
       database: ["Chroma"]
       infra: ["Docker", "CI/CD", "VPS", "Caddy", "Linux"]
       domain: ["IA", "Web"]
+    media:
+      main: "Ge-Trouve répond à une question sur l’inscription à l’école primaire, avec les pages officielles citées à gauche"
+      carousel:
+        "01-suite-reponse.webp": "Suite de la réponse, avec un lien vers la brochure officielle"
+        "02-architecture.webp": "Architecture de Ge-Trouve : la question passe par Caddy et Streamlit, puis par la recherche et la génération ; les pages sont indexées en amont"
+        "03-a-propos.webp": "Page À propos de Ge-Trouve"
     stack:
       - "Python"
       - "Haystack"
@@ -662,6 +679,12 @@ projects:
       database: ["SQLite", "MariaDB"]
       infra: ["Docker", "CI/CD", "PyInstaller", "Inno Setup", "Wine"]
       domain: ["Application de bureau", "Imagerie médicale"]
+    media:
+      main: "Visualiseur DICOM de Zebra : quatre images d’échocardiographie et la synthèse des mesures (données fictives)"
+      carousel:
+        "01-rapport.webp": "Rapport d’échocardiographie prérédigé à partir des mesures du patient (données fictives)"
+        "02-selection-patient.webp": "Liste des patients, avec le type de fichier détecté, DICOM ou CSV (données fictives)"
+        "03-poster.webp": "Poster du projet Zebra-Girafe, réalisé par l’équipe"
     stack:
       - "Python"
       - "CustomTkinter"
@@ -707,6 +730,13 @@ projects:
       database: []
       infra: []
       domain: ["Jeu vidéo"]
+    media:
+      main: "SkyBurst en jeu : l’avion esquive les obstacles, score en haut à droite"
+      carousel:
+        "01-nuit.webp": "Le niveau de nuit"
+        "02-game-over.webp": "Fin de partie et score"
+        "03-depart.webp": "Le départ, au-dessus de la prairie"
+        "04-partie.webm": "Une partie de 23 secondes, sans son"
     stack:
       - "Unity"
       - "C#"
@@ -746,6 +776,12 @@ projects:
       database: ["MySQL"]
       infra: []
       domain: ["API REST", "Application de bureau"]
+    media:
+      main: "Formulaire de nouvelle réservation dans ReserveCut"
+      carousel:
+        "01-planning.webp": "Planning de la semaine d’un coiffeur"
+        "02-clients.webp": "Fiche client"
+        "03-coiffeurs.webp": "Fiche coiffeur, avec ses absences"
     stack:
       - "PHP"
       - "Laravel"

@@ -18,10 +18,20 @@
   projects page, as written in its address (web/project-filters.js).
   In a highlight, %tests% and %skipped% become the numbers of
   data/tests.yml (cdi:tests).
-  Style: web/_cards.scss.
+  Images (src/main/java/it/danielgarcia/site/ProjectImages.java): the logo
+  of the project, small in the top right corner of the card and next to the
+  title of the large card; in the large card, between the description and
+  the highlights, the main image with its description in small print, and a
+  button that opens the carousel: a second dialog, the size of the large
+  card, with every image of the project, its arrows and its thumbnails
+  (web/carousel.js). An image of the carousel opens alone in a new tab, to
+  zoom on it on a phone. Style: web/_cards.scss, web/_media.scss.
 !}
-{#let t=cdi:i18n.get(page.data.lang)}
+{#let t=cdi:i18n.get(page.data.lang) gallery=cdi:images.of(project, page.data.lang)}
 <article class="card" aria-labelledby="project-{project.id}" data-language="{project.filterSlugs('language')}" data-framework="{project.filterSlugs('framework')}" data-database="{project.filterSlugs('database')}" data-infra="{project.filterSlugs('infra')}" data-domain="{project.filterSlugs('domain')}">
+  {#if gallery.logo}
+    <img class="card-logo" src="{gallery.logo}" alt="" width="36" height="36">
+  {/if}
   <h3 id="project-{project.id}">{project.title}</h3>
   {project.summary.markdownify}
   {#if !project.featured}
@@ -86,7 +96,12 @@
     <dialog id="details-{project.id}" class="large-card" aria-labelledby="details-title-{project.id}">
       <div class="large-card-head">
         <div>
-          <h3 id="details-title-{project.id}">{project.title}</h3>
+          <div class="large-card-title">
+            {#if gallery.logo}
+              <img src="{gallery.logo}" alt="" width="48" height="48">
+            {/if}
+            <h3 id="details-title-{project.id}">{project.title}</h3>
+          </div>
           {project.summary.markdownify}
         </div>
         <form method="dialog">
@@ -97,6 +112,17 @@
         <div>
           <h4>{t.overview}</h4>
           {project.description.markdownify}
+          {#if gallery.main}
+            <figure class="project-media">
+              <img src="{gallery.main}" srcset="{gallery.main800} 800w, {gallery.main} 1600w" sizes="(max-width: 900px) 100vw, 640px" alt="{gallery.mainAlt}" loading="lazy">
+              <figcaption>
+                <p aria-hidden="true">{gallery.mainAlt}</p>
+                {#if gallery.slides.size > 1}
+                  <button class="media-open" type="button" aria-haspopup="dialog" aria-controls="carousel-{project.id}">{gallery.label(t.mediaMore, t.mediaMoreOne, t.mediaMoreVideo)}<span aria-hidden="true"> →</span></button>
+                {/if}
+              </figcaption>
+            </figure>
+          {/if}
           <h4>{t.highlights}</h4>
           <ul class="highlights">
             {#for highlight in project.highlights}
@@ -144,6 +170,37 @@
         </aside>
       </div>
     </dialog>
+    {#if gallery.slides.size > 1}
+      <dialog id="carousel-{project.id}" class="carousel" aria-labelledby="carousel-title-{project.id}">
+        <div class="carousel-top">
+          <h3 id="carousel-title-{project.id}">{project.title} <span class="carousel-count" aria-live="polite"></span></h3>
+          <form method="dialog">
+            <button class="carousel-close" aria-label="{t.close}">{#include partials/icons/close /}</button>
+          </form>
+        </div>
+        <div class="carousel-stage">
+          <button class="carousel-nav carousel-previous" type="button" aria-label="{t.mediaPrevious}"><span aria-hidden="true">←</span></button>
+          <ul class="carousel-slides">
+            {#for slide in gallery.slides}
+              <li hidden>
+                {#if slide.video}
+                  <video controls muted playsinline preload="none"{#if slide.poster} data-poster="{slide.poster}"{/if} aria-label="{slide.alt}"><source src="{slide.src}" type="video/webm"></video>
+                {#else}
+                  <a href="{slide.src}" target="_blank" rel="noopener"><img src="{slide.src}" alt="{slide.alt}" loading="lazy">{#include partials/new-tab /}</a>
+                {/if}
+                <p aria-hidden="true">{slide.alt}</p>
+              </li>
+            {/for}
+          </ul>
+          <button class="carousel-nav carousel-next" type="button" aria-label="{t.mediaNext}"><span aria-hidden="true">→</span></button>
+        </div>
+        <ul class="carousel-thumbs">
+          {#for slide in gallery.slides}
+            <li><button type="button" aria-label="{t.mediaShow} {slide_count}"><img src="{slide.thumbnail}" alt="" loading="lazy">{#if slide.video}<span class="carousel-play" aria-hidden="true">▶</span>{/if}</button></li>
+          {/for}
+        </ul>
+      </dialog>
+    {/if}
   {/if}
 </article>
 {/let}

@@ -26,8 +26,9 @@ import java.util.List;
  * @param download    the address of the installer or executable to download, or {@code null} if there is none
  * @param play        the address of a version that plays in the browser, or {@code null} if there is none
  * @param filters     the values of the project in the filters of the projects page, or {@code null} for none
+ * @param media       the descriptions of its images, or {@code null} if it has none
  */
-public record Project(String id, String title, String frame, String client, String role, String completed, String grade, boolean featured, String summary, String description, List<String> highlights, List<String> skills, List<String> stack, String site, String repository, String download, String play, ProjectFilters filters) {
+public record Project(String id, String title, String frame, String client, String role, String completed, String grade, boolean featured, String summary, String description, List<String> highlights, List<String> skills, List<String> stack, String site, String repository, String download, String play, ProjectFilters filters, ProjectMedia media) {
     /**
      * Checks that the month is a valid ISO month and that every address starts with https://,
      * so that a wrong date or a broken link fails the build.

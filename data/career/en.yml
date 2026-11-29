@@ -14,6 +14,9 @@
 # The filters of a project are its values in the filters of the projects page,
 # chosen by hand: the same in both files, except the domains, translated and in
 # the same order, since a value is matched to its translation by its place.
+# The media of a project describe its images, which are files in
+# public/images/projets/<id>/: main for principale.webp, carousel for each file
+# of carrousel/, by name. Every image there needs its description, in both files.
 
 profile:
   - "I have been working in IT for more than ten years. I progressed to system and network administration, then went back to studying to move into software engineering, alongside an IT support position at the University of Geneva."
@@ -500,6 +503,12 @@ projects:
       database: ["PostgreSQL", "Redis"]
       infra: ["Docker", "CI/CD", "VPS", "Nginx", "Linux", "restic"]
       domain: ["Web", "REST API", "Real time"]
+    media:
+      main: "MarkeTech home page: job offers, search filters and user reviews"
+      carousel:
+        "01-candidatures.webp": "Applications received by an employer, with CV, cover letter and Accept or Reject buttons"
+        "02-conversation.webp": "Conversation between a candidate and an employer, with a proposed appointment"
+        "03-calendrier.webp": "The employer’s appointment calendar, month view"
     stack:
       - "Python"
       - "Django"
@@ -553,6 +562,8 @@ projects:
       database: []
       infra: ["Docker", "CI/CD", "VPS", "Nginx", "Linux", "restic"]
       domain: ["Web", "Accessibility"]
+    media:
+      main: "The danielgarcia.it home page: profile, links and the start of the project list"
     stack:
       - "Java 25"
       - "Quarkus"
@@ -605,6 +616,12 @@ projects:
       database: ["Chroma"]
       infra: ["Docker", "CI/CD", "VPS", "Caddy", "Linux"]
       domain: ["AI", "Web"]
+    media:
+      main: "Ge-Trouve answers a question about enrolling a child in primary school, with the official pages it cites on the left"
+      carousel:
+        "01-suite-reponse.webp": "The rest of the answer, with a link to the official brochure"
+        "02-architecture.webp": "Ge-Trouve’s architecture: a question goes through Caddy and Streamlit, then search and generation; the pages are indexed beforehand"
+        "03-a-propos.webp": "Ge-Trouve’s About page"
     stack:
       - "Python"
       - "Haystack"
@@ -662,6 +679,12 @@ projects:
       database: ["SQLite", "MariaDB"]
       infra: ["Docker", "CI/CD", "PyInstaller", "Inno Setup", "Wine"]
       domain: ["Desktop application", "Medical imaging"]
+    media:
+      main: "Zebra’s DICOM viewer: four echocardiography images and the summary of the measurements (fictitious data)"
+      carousel:
+        "01-rapport.webp": "An echocardiography report drafted from the patient’s measurements (fictitious data)"
+        "02-selection-patient.webp": "The patient list, with the type of file found, DICOM or CSV (fictitious data)"
+        "03-poster.webp": "The Zebra-Girafe project poster, made by the team"
     stack:
       - "Python"
       - "CustomTkinter"
@@ -707,6 +730,13 @@ projects:
       database: []
       infra: []
       domain: ["Video game"]
+    media:
+      main: "SkyBurst in play: the plane dodges obstacles, score at the top right"
+      carousel:
+        "01-nuit.webp": "The night level"
+        "02-game-over.webp": "Game over and score"
+        "03-depart.webp": "The start, above the meadow"
+        "04-partie.webm": "A 23-second game, without sound"
     stack:
       - "Unity"
       - "C#"
@@ -746,6 +776,12 @@ projects:
       database: ["MySQL"]
       infra: []
       domain: ["REST API", "Desktop application"]
+    media:
+      main: "The new booking form in ReserveCut"
+      carousel:
+        "01-planning.webp": "A hairdresser’s weekly schedule"
+        "02-clients.webp": "Client record"
+        "03-coiffeurs.webp": "Hairdresser record, with absences"
     stack:
       - "PHP"
       - "Laravel"

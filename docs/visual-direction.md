@@ -169,8 +169,22 @@ and "Tout effacer". The choice is in the address (`/projets/?langage=python&doma
 chosen by hand per project (`filters` in `data/career`), not taken from the stack. Hidden
 without JavaScript, where every project is shown.
 
-No detailed page per project (choice of Daniel, 27.11.2026): the large cards are enough, and get the project image and screenshots with
-the media.
+No detailed page per project (choice of Daniel, 27.11.2026): the large cards are enough.
+
+**Images of the projects** (choices of Daniel, 29.11.2026). The logo of a project, 36 px in the
+top right corner of its card without changing its height, and 48 px next to the title of its
+large card. In the large card, between the description and the highlights, the main image across
+the left column, its description under it in small grey italics, and a button that opens the
+carousel ("Voir les 3 autres images"). The carousel is a second dialog, the size of the large
+card, in the colors of the console: the title and the counter ("3 / 4") at the top, the image
+between two arrows, its description, then the thumbnails, the one shown framed in yellow;
+arrows of the keyboard, Escape. A video (SkyBurst) is a slide like the others, loaded only when
+it plays. An image of the carousel opens alone in a new tab, to zoom on it on a phone. The files
+are in `public/images/projets/<id>/` (`logo.*`, `principale.webp` and `principale-800.webp`,
+`carrousel/01-….webp`; a language folder `fr/`, `en/` for projects shown in both languages);
+an image added there appears by itself, but must be described in the `media` field of the
+project in both data files, or the build fails. `/projets/#<id>` opens the large card of a
+project.
 
 ### About and privacy pages
 

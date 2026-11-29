@@ -1,0 +1,307 @@
+/*
+  web/_media.scss
+  danielgarcia.it — Images of the projects
+  ───────────────────────────────────────────────────────────────────────────
+  The logo of a project, 36 px in the top right corner of its card, without
+  changing its height, and 48 px next to the title of its large card. In the
+  large card, the main image across the left column, its description in
+  small grey italics and the button of the carousel. The carousel: a dialog
+  the size of the large card, in the colors of the console, with the title
+  and the counter at the top, the image between two arrows, its description,
+  then the thumbnails, the one shown framed in yellow.
+  Markup: templates/partials/project-card.html; script: web/carousel.js.
+*/
+
+/* ── Logo ────────────────────────────────────────────────────────────────── */
+
+.card {
+  position: relative;
+}
+
+.card-logo {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+/* The title never runs under the logo */
+.card:has(> .card-logo) > h3 {
+  padding-right: 52px;
+}
+
+.large-card-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.large-card-title img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+/* ── Main image of the large card ────────────────────────────────────────── */
+
+.project-media {
+  margin: 24px 0 0;
+}
+
+.project-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 28px -18px var(--shadow);
+}
+
+.project-media figcaption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.large-card-body .project-media figcaption p {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.media-open {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.media-open:hover {
+  text-decoration: underline;
+}
+
+/* ── Carousel ────────────────────────────────────────────────────────────── */
+
+dialog.carousel {
+  height: min(860px, 100% - 48px);
+  max-height: none;
+  background: var(--console);
+  border-color: var(--console-line);
+  color: var(--console-ink);
+}
+
+dialog.carousel[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+/* The large card under it is already dimmed: no second veil */
+dialog.carousel::backdrop {
+  background: transparent;
+}
+
+.carousel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--console-line);
+}
+
+.carousel-top h3 {
+  margin: 0;
+  color: var(--console-ink);
+  font-size: 1.25rem;
+}
+
+.carousel-count {
+  margin-left: 12px;
+  color: var(--console-dim);
+  font-family: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.carousel-close,
+.carousel-nav {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--console-ink);
+  background: var(--console);
+  color: var(--console-ink);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.carousel-close:hover,
+.carousel-nav:hover {
+  border-color: var(--console-command);
+  color: var(--console-command);
+}
+
+.carousel-stage {
+  position: relative;
+  min-height: 0;
+  padding: 20px 76px 0;
+}
+
+.carousel-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  translate: 0 -50%;
+}
+
+.carousel-previous {
+  left: 16px;
+}
+
+.carousel-next {
+  right: 16px;
+}
+
+.carousel-slides {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carousel-slides li {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 12px;
+  height: 100%;
+}
+
+.carousel-slides a {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.carousel-slides :is(img, video) {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border: 1px solid var(--console-line);
+  background: var(--console);
+}
+
+.carousel-slides a > img {
+  max-height: 100%;
+}
+
+.carousel-slides p {
+  max-width: 80ch;
+  margin: 0;
+  color: var(--console-dim);
+  font-size: 0.9375rem;
+  font-style: italic;
+  text-align: center;
+}
+
+.carousel-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 24px 20px;
+  list-style: none;
+}
+
+.carousel-thumbs button {
+  position: relative;
+  padding: 0;
+  border: 2px solid var(--console-line);
+  background: none;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.carousel-thumbs button:hover,
+.carousel-thumbs button[aria-current="true"] {
+  opacity: 1;
+}
+
+.carousel-thumbs button[aria-current="true"] {
+  border-color: var(--console-command);
+}
+
+.carousel-thumbs img {
+  display: block;
+  width: 96px;
+  height: 60px;
+  object-fit: cover;
+}
+
+.carousel-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--console-ink);
+  font-size: 1.4rem;
+  text-shadow: 0 0 6px var(--console);
+}
+
+@media (max-width: 760px) {
+  .card-logo {
+    top: 14px;
+    right: 14px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .project-media figcaption {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .media-open {
+    justify-content: center;
+  }
+
+  .carousel-stage {
+    padding: 12px 8px 60px;
+  }
+
+  .carousel-nav {
+    top: auto;
+    bottom: 6px;
+    translate: none;
+  }
+
+  .carousel-previous {
+    left: calc(50% - 52px);
+  }
+
+  .carousel-next {
+    right: calc(50% - 52px);
+  }
+
+  .carousel-thumbs img {
+    width: 64px;
+    height: 40px;
+  }
+}

@@ -75,6 +75,15 @@ filterCountOne: "1 projet sur {total}"
 filterCountNone: "Aucun projet sur {total}"
 filterCountMany: "{n} projets sur {total}"
 
+# Images of a project: button under the main image (%n is the number of the
+# others; a single one; with a video), arrows and thumbnails of the carousel
+mediaMore: "Voir les %n autres images"
+mediaMoreOne: "Voir l’autre image"
+mediaMoreVideo: "Voir les %n autres, dont une vidéo"
+mediaPrevious: "Image précédente"
+mediaNext: "Image suivante"
+mediaShow: "Afficher l’image"
+
 # Link from the projects section of the home page to the projects page
 allProjects: "Voir tous les projets"
 allProjectsUrl: "/projets/"

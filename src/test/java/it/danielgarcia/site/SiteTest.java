@@ -77,6 +77,10 @@ class SiteTest {
                 .body(containsString("data-param=\"" + param + "\" data-other-param=\"" + otherParam + "\""))
                 .body(containsString("data-language=\"python typescript\""))
                 .body(containsString("id=\"details-danielgarcia-it\""))
+                .body(containsString("class=\"card-logo\""))
+                .body(containsString("/images/projets/ge-trouve/principale-800.webp 800w"))
+                .body(containsString("id=\"carousel-skyburst\""))
+                .body(containsString("04-partie.webm"))
                 .body(not(containsString("%tests%")))
                 .body(containsString("class=\"filter-separator\""));
     }
