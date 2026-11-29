@@ -4,8 +4,9 @@
   ───────────────────────────────────────────────────────────────────────────
   Included by templates/layouts/page.html. About the site itself: on the
   left, a link to its source code; on the right, the privacy page and the
-  copyright, with the year of the build (src/main/java/it/danielgarcia/site/
-  Build.java). The version in production and its build date come later. The
+  copyright, with the year of the build; under the link to the source code,
+  the version (the tag of the image, sha-…, linked to its commit) and the
+  day of the build (src/main/java/it/danielgarcia/site/Build.java). The
   address of the repository comes from the front matter of
   content/index.html, the name from data/contact/<lang>.yml, the labels and
   the address of the privacy page from data/i18n/<lang>.yml. Style:
@@ -13,7 +14,14 @@
 !}
 {#let t=cdi:i18n.get(page.data.lang) contact=cdi:contact.get(page.data.lang)}
 <footer>
-  <a class="footer-source" href="{site.data.repository}" target="_blank" rel="noopener">{#include partials/icons/github /} {t.siteSource}{#include partials/new-tab /}</a>
+  <div class="footer-code">
+    <a class="footer-source" href="{site.data.repository}" target="_blank" rel="noopener">{#include partials/icons/github /} {t.siteSource}{#include partials/new-tab /}</a>
+    {#if cdi:build.version}
+      <p class="footer-version">{t.version} <a href="{site.data.repository}/commit/{cdi:build.commit}" target="_blank" rel="noopener">{cdi:build.version}{#include partials/new-tab /}</a> <span aria-hidden="true">·</span> {t.builtOn} {cdi:build.date(page.data.lang)}</p>
+    {#else}
+      <p class="footer-version">{t.noVersion} <span aria-hidden="true">·</span> {t.builtOn} {cdi:build.date(page.data.lang)}</p>
+    {/if}
+  </div>
   <p class="footer-legal"><a href="{t.privacyUrl}">{t.privacy}</a> <span aria-hidden="true">·</span> © {cdi:build.year} {contact.name}</p>
 </footer>
 {/let}

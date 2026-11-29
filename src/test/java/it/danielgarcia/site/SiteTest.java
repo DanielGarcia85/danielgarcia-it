@@ -155,6 +155,7 @@ class SiteTest {
                 .body(containsString("href=\"" + home + "#certifications\""))
                 .body(containsString("<footer>"))
                 .body(containsString("class=\"footer-legal\""))
+                .body(containsString("class=\"footer-version\""))
                 .body(containsString("© 20"))
                 .body(containsString("href=\"" + privacy + "\""))
                 .body(containsString("target=\"_blank\" rel=\"noopener\">"))

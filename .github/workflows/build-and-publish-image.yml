@@ -142,7 +142,10 @@ jobs:
           DOCKER_BUILD_RECORD_UPLOAD: false
         with:
           context: .
-          build-args: SKIP_TESTS=true
+          # The commit built, shown as the version of the site in its footer
+          build-args: |
+            SKIP_TESTS=true
+            COMMIT=${{ github.sha }}
           # Always fetch the newest version of the base images, even if the
           # machine already holds an older one
           pull: true

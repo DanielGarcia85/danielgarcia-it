@@ -96,6 +96,11 @@ location: "Location"
 
 # Footer: link to the source code of the site, link to the privacy page
 siteSource: "Source code of this site"
+# Version of the site in the footer: before the tag of the image, before the
+# day of the build, and the text without a version (locally, in the tests)
+version: "Version"
+builtOn: "built on"
+noVersion: "Development version"
 privacy: "Privacy"
 privacyUrl: "/en/privacy/"
 

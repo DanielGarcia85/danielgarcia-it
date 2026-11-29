@@ -33,8 +33,12 @@ RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -DskipTests=${SKIP_TESTS} pack
 # Generation. Roq's batch mode is fixed when the application is built, not when
 # it starts: the application is built again with it, without running the tests
 # a second time, then started; it writes every page into target/roq and stops.
+# COMMIT, given by the workflow, is the commit built: the footer shows it as the
+# version of the site (sha- and its first seven digits). Empty, the footer says
+# it is a development version.
+ARG COMMIT=
 RUN --mount=type=cache,target=/root/.m2 \
-    QUARKUS_ROQ_GENERATOR_BATCH=true ./mvnw -B -DskipTests package quarkus:run
+    SITE_COMMIT=${COMMIT} QUARKUS_ROQ_GENERATOR_BATCH=true ./mvnw -B -DskipTests package quarkus:run
 
 # ── Stage 2: serve the generated site ─────────────────────────────────────────
 
