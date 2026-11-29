@@ -562,8 +562,6 @@ projects:
       database: []
       infra: ["Docker", "CI/CD", "VPS", "Nginx", "Linux", "restic"]
       domain: ["Web", "Accessibility"]
-    media:
-      main: "The danielgarcia.it home page: profile, links and the start of the project list"
     stack:
       - "Java 25"
       - "Quarkus"
