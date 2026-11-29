@@ -5,16 +5,19 @@
   Included by content/projets/index.html and content/en/projects/index.html.
   Every project of data/career/<lang>.yml, in two groups and in the order of
   the file: first the featured projects, then the other projects.
-  Next to the title, the filters (one list per kind: language, framework,
-  database, infra, domain), with the values and totals computed by
-  Career.filters(); under it, the tags of the chosen values, the number of
-  projects shown and the button that clears them. The filters work in
-  web/project-filters.js and stay hidden without JavaScript, where every
-  project is shown. Style: web/_filters.scss.
+  Under the title, the bar of the filters (one list per kind: language,
+  framework, database, infra, domain), with the values and totals computed
+  by Career.filters(), then the tags of the chosen values, the number of
+  projects shown and the button that clears them. On a wide screen the
+  filters sit on the line of the title; the bar stays under the header
+  while the page scrolls, and the title of each group stays under the bar
+  until the end of its group. The filters work in web/project-filters.js
+  and stay hidden without JavaScript, where every project is shown.
+  Style: web/_filters.scss.
 !}
 {#let career=cdi:career.get(page.data.lang) t=cdi:i18n.get(page.data.lang) filters=cdi:career.filters(page.data.lang)}
-<div class="projects-head">
-  <h1>{t.projects}</h1>
+<h1 class="projects-title">{t.projects}</h1>
+<div class="projects-bar">
   <div class="project-filters" role="group" aria-label="{t.filters}" hidden>
     {#for filter in filters}
       <div class="filter" data-key="{filter.key}" data-label="{filter.label}" data-param="{filter.param}" data-other-param="{filter.otherParam}">
@@ -34,11 +37,11 @@
       </div>
     {/for}
   </div>
-</div>
-<div class="filter-status" data-remove="{t.filterRemove}" data-one="{t.filterCountOne}" data-none="{t.filterCountNone}" data-many="{t.filterCountMany}" hidden>
-  <ul class="filter-tags"></ul>
-  <p class="filter-count" aria-live="polite"></p>
-  <button class="filter-clear" type="button">{t.filterClear}</button>
+  <div class="filter-status" data-remove="{t.filterRemove}" data-one="{t.filterCountOne}" data-none="{t.filterCountNone}" data-many="{t.filterCountMany}" hidden>
+    <ul class="filter-tags"></ul>
+    <p class="filter-count" aria-live="polite"></p>
+    <button class="filter-clear" type="button">{t.filterClear}</button>
+  </div>
 </div>
 <section aria-labelledby="featured-projects">
   <h2 id="featured-projects">{t.featuredProjects}</h2>

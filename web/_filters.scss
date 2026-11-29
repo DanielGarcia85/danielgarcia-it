@@ -2,24 +2,139 @@
   web/_filters.scss
   danielgarcia.it — Filters of the projects page
   ───────────────────────────────────────────────────────────────────────────
-  Five compact buttons (15 px text) on the right of the title, on one line
-  down to about 960 px wide, then under the title. Each opens a panel with a
-  search field and its values: the frequent ones first, a thin line, then
-  the others. Under the title, the tags of the chosen values, the number of
+  Five compact buttons (15 px text) on the right of the title from 1000 px
+  wide, under it below; they stay under the header while the page scrolls.
+  Each opens a panel with a search field and its values: the frequent ones
+  first, a thin line, then the others. Under the buttons, the tags of the chosen values, the number of
   projects shown and the button that clears them. Hidden without JavaScript.
   Markup: templates/partials/projects-page.html; script: web/project-filters.js.
 */
 
-.projects-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px 24px;
+/*
+  The title, then the bar: the filters, and under them the status of the
+  choice. From 1000 px wide the bar moves up onto the line of the title,
+  the filters on the right, their bottom on the bottom of the title; the
+  title stays above the bar (z-index), so that it is not covered while it
+  scrolls away, and only as wide as its text, so that it does not cover the
+  filters. Narrower, the filters go under the title, on the left.
+*/
+.projects-title {
+  position: relative;
+  z-index: 7;
+  width: fit-content;
+  margin: 0;
 }
 
-.projects-head h1 {
-  margin: 0;
+.projects-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 12px;
+}
+
+.projects-bar .filter-status {
+  align-self: stretch;
+}
+
+@media (min-width: 1000px) {
+  .projects-bar {
+    /* Height of the title: one line at 1.2; of the bar: padding, one line of buttons (text, padding, border), padding */
+    --title-line: calc(1.2 * clamp(2.5rem, 4.6vw, 4.5rem));
+    --filters-line: calc(14px + 0.8333rem * 1.3 + 10px + 4px + 2px);
+
+    align-items: flex-end;
+    margin-top: calc(-1 * var(--title-line));
+    margin-bottom: max(0px, calc(var(--title-line) - var(--filters-line)));
+  }
+
+  /*
+    The tags of the choice go under the filters, on the right, in the width
+    the title leaves free, so that they never cover it; the bar is then
+    higher than the title, and the margin under it no longer needed.
+  */
+  .projects-bar .filter-status {
+    align-self: flex-end;
+    justify-content: flex-end;
+    max-width: 70%;
+    margin: 10px 0 6px;
+  }
+
+  .projects-bar:has(.filter-status:not([hidden])) {
+    margin-bottom: 0;
+  }
+}
+
+/*
+  Sticky bar: it stays under the header while the projects scroll, with the
+  color of the page over the cards that pass under it, and the title of
+  each group stays under the bar until the end of its group, as on the home
+  page. web/project-filters.js sets --bar-height, the height of the bar,
+  which grows with the tags of the choice. Same conditions as the titles of
+  the home page (web/_sections.scss): not on a phone, nor when the header
+  scrolls with the page. A link or the focus stops under the bar and the
+  title of the group (WCAG 2.4.11).
+*/
+@media (min-width: 761px) and (min-height: 501px) {
+  html.js:has(.projects-bar) {
+    scroll-padding-top: calc(var(--header-height) + var(--bar-height, 46px) + var(--title-height) + 16px);
+  }
+
+  /* The bar itself is always in view: its buttons and fields take only the header into account */
+  .js .projects-bar :is(button, input) {
+    scroll-margin-top: calc(-1 * (var(--bar-height, 46px) + var(--title-height) + 16px));
+  }
+
+  .js .projects-bar {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 6;
+    padding-bottom: 2px;
+    background: var(--paper);
+  }
+
+  .js .projects-bar ~ section > h2 {
+    position: sticky;
+    top: calc(var(--header-height) + var(--bar-height, 46px));
+    z-index: 5;
+    margin-top: -12px;
+    padding-top: 12px;
+    background: var(--paper);
+  }
+}
+
+/*
+  From 1200 px wide, room enough for a group title and the filters on one
+  line: the title of the group sticks right under the header, as on the
+  home page, and the filters stay on its line, on the right. The bar is
+  then clear (only the filters and the tags have the color of the page)
+  and lets the clicks through; when the tags make the bar higher than the
+  title of the group, the title grows by the difference (padding above its
+  rule), so that the tags stay above the rule and the cards pass under both.
+*/
+@media (min-width: 1200px) and (min-height: 501px) {
+  html.js:has(.projects-bar) {
+    scroll-padding-top: calc(var(--header-height) + max(var(--bar-height, 46px), var(--title-height)) + 16px);
+  }
+
+  .js .projects-bar :is(button, input) {
+    scroll-margin-top: calc(-1 * (max(var(--bar-height, 46px), var(--title-height)) + 16px));
+  }
+
+  .js .projects-bar {
+    padding-bottom: 0;
+    background: none;
+    pointer-events: none;
+  }
+
+  .js .projects-bar > * {
+    background: var(--paper);
+    pointer-events: auto;
+  }
+
+  .js .projects-bar ~ section > h2 {
+    top: var(--header-height);
+    padding-bottom: calc(12px + max(0px, var(--bar-height, 46px) - var(--title-height)));
+  }
 }
 
 .project-filters {

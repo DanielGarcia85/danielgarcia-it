@@ -9,7 +9,9 @@
 // with the other lists as they are; a value that would leave none is greyed
 // out and cannot be chosen. The choice is written in the address of the page
 // (/projets/?langage=python&domaine=web), so that it can be shared, and in the
-// link to the other language, with the names of that language.
+// link to the other language, with the names of that language. The height
+// of the bar of the filters, which grows with the tags of the choice, goes
+// in --bar-height, where the titles of the groups stop (web/_filters.scss).
 
 const filters = document.querySelector(".project-filters");
 
@@ -136,7 +138,7 @@ if (filters) {
       if (!open) {
         button.setAttribute("aria-expanded", "true");
         panel.hidden = false;
-        search.focus();
+        search.focus({ preventScroll: true });
       }
     });
 
@@ -206,4 +208,9 @@ if (filters) {
 
   filters.hidden = false;
   update();
+
+  const bar = document.querySelector(".projects-bar");
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty("--bar-height", `${bar.offsetHeight}px`);
+  }).observe(bar);
 }
