@@ -11,7 +11,7 @@
 # terminal: a line that starts with "$ " is a command, the same in both
 # languages, and can end with a comment after two spaces; a line that starts
 # with "# " is a comment; comments are translated. folded: true shows the
-# terminal closed. diagrams: links to the diagrams of docs/diagrams/ at the end
+# terminal closed. diagrams: links to the diagrams of public/diagrams/ at the end
 # of the section (file, then the text of the link); the same files in both
 # languages. Never a server name, address or port here.
 

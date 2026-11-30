@@ -136,3 +136,5 @@ terminal: "Voir dans le terminal"
 # Before the links to the diagrams at the end of a section of the About page: one, several
 diagram: "Schéma (en anglais) :"
 diagrams: "Schémas (en anglais) :"
+# Accessible name of the diagram in its dialog, which zooms it in or fits it on a click
+diagramZoom: "Agrandir le schéma ou l’ajuster à la fenêtre"

@@ -116,7 +116,7 @@
 <text x="1062" y="704" font-size="12" font-weight="normal" fill="#1f2937" font-family="Consolas, Menlo, monospace" text-anchor="start">index.html, projets/, a-propos/,</text>
 <text x="1062" y="724" font-size="12" font-weight="normal" fill="#1f2937" font-family="Consolas, Menlo, monospace" text-anchor="start">confidentialite/, en/…, 404.html</text>
 <text x="1062" y="744" font-size="12" font-weight="normal" fill="#1f2937" font-family="Consolas, Menlo, monospace" text-anchor="start">static/bundle/: scripts, styles</text>
-<text x="1062" y="764" font-size="12" font-weight="normal" fill="#1f2937" font-family="Consolas, Menlo, monospace" text-anchor="start">+ public/: cv/, images/, jeux/</text>
+<text x="1062" y="764" font-size="12" font-weight="normal" fill="#1f2937" font-family="Consolas, Menlo, monospace" text-anchor="start">+ public/: cv, diagrams, images, jeux</text>
 <text x="1062" y="784" font-size="12" font-weight="bold" fill="#155e75" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="start">Copied into the Nginx image:</text>
 <text x="1062" y="804" font-size="12" font-weight="normal" fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="start">no Java on the server.</text>
 <path d="M1194,562 C1194,600 1000,584 940,614" fill="none" stroke="#6366f1" stroke-width="2.2" marker-end="url(#arr)"/>

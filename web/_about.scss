@@ -248,6 +248,64 @@ main > .about-section .console > code > span {
   color: var(--accent);
 }
 
+/*
+  The dialog of a diagram (web/diagrams.js): a large card as wide as the
+  diagram allows, its header with the title and the cross, then the diagram,
+  fitted to the width but never larger than its real size; twice as large
+  once zoomed (the width is set by the script), it scrolls in both directions
+  under the header. The diagram keeps its own light background,
+  in both themes, like the images of the projects.
+*/
+dialog.diagram {
+  width: min(1400px, 100% - 2 * var(--gutter));
+  overflow: hidden;
+}
+
+dialog.diagram[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.diagram .large-card-head {
+  align-items: center;
+  padding-block: 16px;
+}
+
+dialog.diagram .large-card-head h3 {
+  font-size: 1.5rem;
+}
+
+.diagram-view {
+  overflow: auto;
+  cursor: zoom-in;
+}
+
+.diagram-view img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.diagram-view.zoomed {
+  cursor: zoom-out;
+}
+
+.diagram-view.zoomed img {
+  max-width: none;
+}
+
+.diagram-view:focus-visible {
+  outline-offset: -3px;
+}
+
+/* On a phone, a shorter title leaves more room to the diagram */
+@media (max-width: 640px) {
+  dialog.diagram .large-card-head h3 {
+    font-size: 1.25rem;
+  }
+}
+
 /* A number of tests in a line of the terminal: the green of a success, in bold */
 .terminal-count {
   color: var(--console-ok);

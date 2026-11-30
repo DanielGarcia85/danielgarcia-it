@@ -136,3 +136,5 @@ terminal: "Show in the terminal"
 # Before the links to the diagrams at the end of a section of the About page: one, several
 diagram: "Diagram:"
 diagrams: "Diagrams:"
+# Accessible name of the diagram in its dialog, which zooms it in or fits it on a click
+diagramZoom: "Zoom the diagram in, or fit it to the window"

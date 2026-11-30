@@ -366,7 +366,7 @@ The console looks the same in both themes.
   that the CI enforces it on every push.
 - Changing the palette means changing the values of this file only, in both themes, after
   checking their contrasts. Then, by hand, the elements that do not read the CSS:
-  - the diagrams of `docs/diagrams/`;
+  - the diagrams of `public/diagrams/`;
   - the social preview images of the projects;
   - the favicon;
   - the `theme-color` meta tag.

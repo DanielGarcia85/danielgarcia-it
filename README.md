@@ -27,12 +27,12 @@ image and deployed automatically.
 
 Diagrams:
 
-- [Overview: how the pages are built from the data](docs/diagrams/pages-from-data.svg)
-- [From the YAML data to Java records, then to the templates](docs/diagrams/yaml-to-java-records.svg)
-- [How a page is rendered, and how its language is chosen](docs/diagrams/page-rendering-and-i18n.svg)
-- [From the command to the HTML pages](docs/diagrams/build-and-run.svg)
-- [From a commit to the site in production](docs/diagrams/ci-cd-and-deployment.svg)
-- [The server, and how it runs on its own](docs/diagrams/server-and-operations.svg)
+- [Overview: how the pages are built from the data](public/diagrams/pages-from-data.svg)
+- [From the YAML data to Java records, then to the templates](public/diagrams/yaml-to-java-records.svg)
+- [How a page is rendered, and how its language is chosen](public/diagrams/page-rendering-and-i18n.svg)
+- [From the command to the HTML pages](public/diagrams/build-and-run.svg)
+- [From a commit to the site in production](public/diagrams/ci-cd-and-deployment.svg)
+- [The server, and how it runs on its own](public/diagrams/server-and-operations.svg)
 
 ## Run it locally
 

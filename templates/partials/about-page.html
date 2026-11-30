@@ -13,7 +13,9 @@
   page. Paragraphs, list items and roles of technologies accept Markdown:
   **keywords** in bold, `code` for a command or a setting, *names* of
   products, services and protocols. At the end of a section, links to the
-  diagrams of docs/diagrams/, opened on GitHub (main), in a new tab.
+  diagrams of public/diagrams/: web/diagrams.js opens each one in the dialog
+  at the end of the page, fitted to its width, then at its real size on a
+  click; without JavaScript, the link opens the file itself.
   In a terminal line, %tests% and
   %skipped% become the numbers of data/tests.yml (cdi:tests), in the
   green of a success.
@@ -69,7 +71,7 @@
         <p>{#if section.diagrams.size > 1}{t.diagrams}{#else}{t.diagram}{/if}</p>
         <ul>
           {#for diagram in section.diagrams}
-            <li><a href="{site.data.repository}/blob/main/docs/diagrams/{diagram.file}" target="_blank" rel="noopener">{diagram.title} <span aria-hidden="true">↗</span>{#include partials/new-tab /}</a></li>
+            <li><a href="/diagrams/{diagram.file}" data-diagram aria-haspopup="dialog">{diagram.title}</a></li>
           {/for}
         </ul>
       </div>
@@ -79,4 +81,15 @@
     {/if}
   </section>
 {/for}
+<dialog class="diagram" aria-labelledby="diagram-title">
+  <div class="large-card-head">
+    <h3 id="diagram-title"></h3>
+    <form method="dialog">
+      <button class="close-button" aria-label="{t.close}" autofocus>{#include partials/icons/close /}</button>
+    </form>
+  </div>
+  <div class="diagram-view" tabindex="0" role="button" aria-pressed="false" aria-label="{t.diagramZoom}">
+    <img alt="">
+  </div>
+</dialog>
 {/let}
