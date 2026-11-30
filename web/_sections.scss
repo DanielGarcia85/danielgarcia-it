@@ -206,7 +206,9 @@ section > h2::before {
 
 /*
   The console, centered in the halo, as high as the text column. Its colors
-  are the same in both themes. A line too long for its width (the subject of
+  are the same in both themes: a dark petrol, close to the halo, rather than
+  the black of the other consoles; the text keeps a contrast of at least
+  4.5:1 on it. A line too long for its width (the subject of
   the commit) ends with an ellipsis; a name of the list of projects is never
   cut at its hyphen, nor a word of the stack.
 */
@@ -215,8 +217,8 @@ section > h2::before {
   flex-direction: column;
   justify-self: center;
   width: min(440px, 100% - 48px);
-  background: var(--console);
-  border: 1px solid var(--console-line);
+  background: var(--console-petrol);
+  border: 1px solid var(--console-petrol-line);
   border-radius: var(--console-radius);
   box-shadow: 0 14px 40px var(--console-shadow);
   color: var(--console-out);
@@ -233,8 +235,8 @@ section > h2::before {
   gap: 6px;
   margin: 0;
   padding: 9px 12px;
-  background: var(--console-line);
-  color: var(--console-dim);
+  background: var(--console-petrol-line);
+  color: var(--console-out);
   font-size: 0.8125rem;
 }
 
