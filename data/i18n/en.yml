@@ -21,6 +21,11 @@ mainMenu: "Main menu"
 profile: "Profile"
 homeUrl: "/en/"
 
+# Profile of the home page: alternative text of the photo, and the folder of
+# the projects in the console (ls projects/)
+profilePhoto: "Portrait of Daniel Garcia"
+consoleProjects: "projects"
+
 # Menu entry of the panel "About this site", and address of the About page
 about: "About"
 aboutUrl: "/en/about/"

@@ -472,6 +472,7 @@ dialog::backdrop {
   margin: 0 0 20px;
   padding: 12px 16px;
   background: var(--console);
+  border-radius: var(--console-radius);
   color: var(--console-ink);
   font-size: 0.9375rem;
   line-height: 1.7;

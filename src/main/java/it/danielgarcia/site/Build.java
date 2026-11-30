@@ -17,13 +17,16 @@ import org.eclipse.microprofile.config.inject.ConfigProperty;
 
 /**
  * Facts about the build of the site, for the templates: {cdi:build.year},
- * {cdi:build.version}, {cdi:build.date(lang)}. The site is static, so they are
+ * {cdi:build.version}, {cdi:build.shortCommit}, {cdi:build.subject},
+ * {cdi:build.date(lang)}. The site is static, so they are
  * the facts of the moment the pages are generated; the weekly rebuild of the
  * image keeps the year and the date current.
  * <p>
  * The commit comes from the SITE_COMMIT variable, which the Dockerfile sets from
  * its COMMIT argument, given by the workflow (the commit it builds). Without it,
- * locally or in the tests, there is no version.
+ * locally or in the tests, there is no version. The subject of the commit (the
+ * first line of its message) comes the same way, from SITE_SUBJECT and the
+ * SUBJECT argument; the console of the profile shows it.
  */
 @Named("build")
 @ApplicationScoped
@@ -38,6 +41,10 @@ public class Build {
     @Inject
     @ConfigProperty(name = "site.commit")
     Optional<String> commit;
+
+    @Inject
+    @ConfigProperty(name = "site.subject")
+    Optional<String> subject;
 
     /**
      * Returns the current year, for the copyright of the footer.
@@ -63,8 +70,30 @@ public class Build {
      * @return sha- and the first seven digits of the commit, or {@code null} without one
      */
     public String version() {
+        String hash = shortCommit();
+        return hash == null ? null : "sha-" + hash;
+    }
+
+    /**
+     * Returns the short form of the commit, as git log --oneline writes it.
+     *
+     * @return the first seven digits of the commit, or {@code null} without one
+     */
+    public String shortCommit() {
         String full = commit();
-        return full == null ? null : "sha-" + full.substring(0, SHORT);
+        return full == null ? null : full.substring(0, SHORT);
+    }
+
+    /**
+     * Returns the subject of the commit the site was built from.
+     *
+     * @return the first line of its message, or {@code null} without a commit or a subject
+     */
+    public String subject() {
+        if (commit() == null) {
+            return null;
+        }
+        return subject.map(String::trim).filter(value -> !value.isEmpty()).orElse(null);
     }
 
     /**

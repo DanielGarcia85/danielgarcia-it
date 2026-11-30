@@ -5,14 +5,49 @@
   Included by content/index.html and content/en/index.html. Every text comes
   from data/contact/<lang>.yml and data/career/<lang>.yml; the GitHub,
   LinkedIn, e-mail and CV links from templates/partials/profile-links.html.
+  On the left, the text: the name and the title with the photo on their
+  right, then the paragraphs and the links. The browser picks the file of
+  the photo that fits the density of the screen (srcset).
+  On the right, in the halo, a console: a picture of the site, read as text,
+  its title bar hidden from screen readers. Its projects are the featured
+  projects of data/career/<lang>.yml, without this site itself; its stack
+  repeats the skills page, DevOps first. The last commit is the commit the
+  site was built from (cdi:build), the same as in the footer; without one,
+  locally or in the tests, its lines are left out. Laid out by
+  web/_sections.scss.
 !}
-{#let contact=cdi:contact.get(page.data.lang) career=cdi:career.get(page.data.lang)}
+{#let contact=cdi:contact.get(page.data.lang) career=cdi:career.get(page.data.lang) t=cdi:i18n.get(page.data.lang)}
 <section id="profile" aria-labelledby="profile-name">
-  <h1 id="profile-name">{contact.name}</h1>
-  <p>{contact.title}</p>
-  {#for paragraph in career.profile}
-    {paragraph.markdownify}
-  {/for}
-  {#include partials/profile-links compact=false /}
+  <div class="profile-text">
+    <div class="profile-identity">
+      <div>
+        <h1 id="profile-name">{contact.name}</h1>
+        <p>{contact.title}</p>
+      </div>
+      <img class="profile-photo" src="/images/profil/photo-320.webp" srcset="/images/profil/photo-320.webp 320w, /images/profil/photo.webp 640w" sizes="(max-width: 640px) 96px, 176px" width="320" height="320" alt="{t.profilePhoto}">
+    </div>
+    {#for paragraph in career.profile}
+      {paragraph.markdownify}
+    {/for}
+    {#include partials/profile-links compact=false /}
+  </div>
+  <div class="profile-console">
+    <p class="profile-console-bar" aria-hidden="true"><span></span><span></span><span></span>daniel@vps: ~</p>
+    <pre><code><span class="console-prompt">$</span> <span class="console-command">whoami</span>
+daniel-garcia
+<span class="console-prompt">$</span> <span class="console-command">cat role.txt</span>
+{contact.title}
+<span class="console-prompt">$</span> <span class="console-command">ls {t.consoleProjects}/</span>
+{#for project in career.projects}{#if project.featured && project.id != 'danielgarcia-it'}<span class="console-word">{project.id}</span>  {/if}{/for}
+<span class="console-prompt">$</span> <span class="console-command">cat stack.txt</span>
+<span class="console-word">docker</span>  <span class="console-word">docker-compose</span>  <span class="console-word">github-actions</span>  <span class="console-word">git</span>
+<span class="console-word">linux</span>  <span class="console-word">nginx</span>  <span class="console-word">caddy</span>  <span class="console-word">bitbucket-pipelines</span>
+<span class="console-word">java</span>  <span class="console-word">quarkus</span>  <span class="console-word">python</span>  <span class="console-word">django</span>  <span class="console-word">vue</span>{#if cdi:build.subject}
+<span class="console-prompt">$</span> <span class="console-command">git log -1 --oneline</span>
+<span class="console-one-line">{cdi:build.shortCommit} {cdi:build.subject}</span>{/if}
+<span class="console-prompt">$</span> <span class="console-command">curl -sI https://danielgarcia.it</span>
+HTTP/2 200
+<span class="console-prompt">$</span> <span class="console-cursor">_</span></code></pre>
+  </div>
 </section>
 {/let}

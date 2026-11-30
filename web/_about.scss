@@ -122,6 +122,7 @@ main > .about-technologies::after {
   background: var(--console);
   border: 1px solid var(--console-line);
   border-top: 6px solid var(--accent-fill);
+  border-radius: var(--console-radius);
   color: var(--console-ink);
 }
 
@@ -191,6 +192,7 @@ main > .about-section .console {
   padding: 14px 18px;
   background: var(--console);
   border: 1px solid var(--console-line);
+  border-radius: var(--console-radius);
   color: var(--console-out);
   font-size: 0.9375rem;
   line-height: 1.7;
@@ -228,6 +230,7 @@ details.terminal > summary {
   gap: 10px;
   padding: 6px 14px;
   background: var(--console);
+  border-radius: var(--console-radius);
   color: var(--console-ink);
   font-family: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
   font-size: 0.9375rem;
@@ -254,8 +257,15 @@ details.terminal > summary:hover {
   color: var(--console-command);
 }
 
+/* Open, the line and the terminal make one block: square where they meet */
+details.terminal[open] > summary {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
 details.terminal > .console {
   margin-top: 0;
+  border-top-left-radius: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

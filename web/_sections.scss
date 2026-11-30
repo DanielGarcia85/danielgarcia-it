@@ -7,7 +7,7 @@
   hidden from screen readers (the text after the slash is what they read),
   and stand on a thin rule across the content.
   The profile is a band across the whole width, with a horizontal gradient
-  towards the dark petrol halo on the right, where the console will go.
+  towards the dark petrol halo on the right, where the console stands.
 */
 
 main > section {
@@ -122,6 +122,11 @@ section > h2::before {
   that it narrows smoothly with the screen. The gradient starts a little
   before the end of the text and overlaps its last words lightly; the text
   and the links keep a contrast of at least 4.5:1 there.
+  Two columns: the text on the left, the console in the halo on the right,
+  from the top of the name to the bottom of the buttons. The photo stands on
+  the right of the name and the title, its bottom on the bottom of the title,
+  and rises above the name without pushing it down; the band adds that rise
+  to its top padding, so that the photo never touches the header.
 */
 #profile {
   /* Width of the halo on the right */
@@ -131,43 +136,190 @@ section > h2::before {
   /* Side margin of the content, and width of the text column */
   --side: max(var(--gutter), (100% - var(--max-width)) / 2 + var(--gutter));
   --text: min(80ch, 100% - 2 * var(--side) - var(--halo-width));
+  /* Size of the photo, and of the name (the size of h1 in web/_base.scss) */
+  --photo-size: 176px;
+  --name-size: clamp(2.5rem, 4.6vw, 4.5rem);
+  /* Height of the name and the title: line of the name (1.2) and its margin (0.25), line of the title (1.3) */
+  --name-height: calc(var(--name-size) * 1.45 + 1.625rem * 1.3);
+  /* How far the photo rises above the name */
+  --photo-rise: max(0px, var(--photo-size) - var(--name-height));
 
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--halo-width);
   grid-column: full;
-  padding-block: 64px;
+  padding-block: calc(64px + var(--photo-rise)) 64px;
   /* Content aligned with the rest of the page, background across the whole width */
   padding-inline: var(--side);
   background: linear-gradient(to right, var(--paper) calc(var(--side) + var(--text) - var(--overlap)), var(--halo) 100%);
 }
 
-#profile > * {
-  max-width: min(80ch, 100% - var(--halo-width));
+.profile-text {
+  max-width: 80ch;
 }
 
 #profile h1 {
   margin-bottom: 0.25em;
+  font-size: var(--name-size);
 }
 
 /* The job title, right under the name */
 #profile h1 + p {
-  margin-top: 0;
+  margin: 0;
   color: var(--accent);
   font-size: 1.625rem;
   font-weight: 700;
   line-height: 1.3;
 }
 
+/* The name and the title, then the photo on their right, bottoms aligned */
+.profile-identity {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(24px, 5vw, 72px);
+  margin-bottom: 1.25em;
+}
+
+/*
+  The negative top margin, as large as the photo, takes its height out of
+  the line: the line keeps the height of the name and the title, and the
+  photo rises above them from its bottom.
+*/
+.profile-photo {
+  flex: none;
+  width: var(--photo-size);
+  height: var(--photo-size);
+  margin-top: calc(-1 * var(--photo-size));
+  border: 3px solid var(--photo-edge);
+  border-radius: 50%;
+  box-shadow: 0 10px 32px var(--photo-shadow);
+  object-fit: cover;
+}
+
 #profile .button-list {
   margin-top: 24px;
 }
 
-/* On a phone, the text takes the whole width and runs over the halo */
+/*
+  The console, centered in the halo, as high as the text column. Its colors
+  are the same in both themes. A line too long for its width (the subject of
+  the commit) ends with an ellipsis; a name of the list of projects is never
+  cut at its hyphen, nor a word of the stack.
+*/
+.profile-console {
+  display: flex;
+  flex-direction: column;
+  justify-self: center;
+  width: min(440px, 100% - 48px);
+  background: var(--console);
+  border: 1px solid var(--console-line);
+  border-radius: var(--console-radius);
+  box-shadow: 0 14px 40px var(--console-shadow);
+  color: var(--console-out);
+  font-family: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  font-size: 0.875rem;
+  /* The title bar keeps the rounded corners of the window */
+  overflow: hidden;
+}
+
+/* Title bar: three dots, then the user and the server */
+.profile-console-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 9px 12px;
+  background: var(--console-line);
+  color: var(--console-dim);
+  font-size: 0.8125rem;
+}
+
+.profile-console-bar > span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--console-dots);
+}
+
+.profile-console-bar > span:last-child {
+  margin-right: 10px;
+}
+
+.profile-console pre {
+  flex: 1;
+  margin: 0;
+  padding: 14px 16px;
+  font-size: inherit;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.profile-console .console-prompt {
+  color: var(--console-prompt);
+}
+
+.profile-console .console-command {
+  color: var(--console-command);
+}
+
+.profile-console .console-cursor {
+  color: var(--console-ok);
+}
+
+.profile-console .console-word {
+  white-space: nowrap;
+}
+
+.profile-console .console-one-line {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+/*
+  Under 940 px, no console: it would cover the name. The halo stays. The
+  name and the title may then take two lines each: the photo no longer
+  rises above them, it stands centered beside them.
+*/
+@media (max-width: 939px) {
+  #profile {
+    padding-block: 64px;
+  }
+
+  .profile-identity {
+    align-items: center;
+  }
+
+  .profile-photo {
+    margin-top: 0;
+  }
+
+  .profile-console {
+    display: none;
+  }
+}
+
+/* On a phone, the text takes the whole width and runs over the halo; the photo goes on the left of the name */
 @media (max-width: 640px) {
   #profile {
+    --photo-size: 96px;
+
+    display: block;
     padding-block: 40px;
     padding-inline: var(--gutter);
   }
 
-  #profile > * {
+  .profile-text {
     max-width: none;
+  }
+
+  .profile-identity {
+    gap: 16px;
+  }
+
+  .profile-photo {
+    order: -1;
   }
 }

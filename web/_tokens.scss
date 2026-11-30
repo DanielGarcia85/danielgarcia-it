@@ -60,8 +60,14 @@
   --console-ok: #7FE0A0;
   --console-dim: #A7B4BC;
   --console-line: #2E3D47;
+  /* The console of the profile: the three dots of its title bar, its shadow */
+  --console-dots: #6B7B85;
+  --console-shadow: rgb(0 0 0 / 0.35);
   /* Close button of the dark dialogs (carousel, game): the red of the close buttons in the dark theme */
   --console-close: #FF8A80;
+  /* Edge and shadow of the round photo of the profile */
+  --photo-edge: rgb(255 255 255 / 0.85);
+  --photo-shadow: rgb(0 0 0 / 0.28);
 
   /* Background of a word of code in a sentence (main in the About panel): gray in light, black in dark */
   --code-chip: #3A4852;
@@ -76,6 +82,9 @@
   --max-width: 1320px;
   --gutter: 24px;
   --header-height: 68px;
+
+  /* Rounded corners of the consoles (profile, About panel, About page); every other box is square */
+  --console-radius: 8px;
 }
 
 :root[data-theme="dark"] {
