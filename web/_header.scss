@@ -56,8 +56,7 @@ header {
 
 /*
   The photo of the profile, small, on the left of the name. Decoration only
-  (empty alt): the name stands right next to it. Not on a phone, where the
-  name needs the room.
+  (empty alt): the name stands right next to it.
 */
 .compact-photo {
   flex: none;
@@ -66,12 +65,6 @@ header {
   margin-right: -4px;
   border-radius: 50%;
   object-fit: cover;
-}
-
-@media (max-width: 560px) {
-  .compact-photo {
-    display: none;
-  }
 }
 
 #compact-profile p {
@@ -221,15 +214,35 @@ header {
   text-decoration: none;
 }
 
-/* When the room gets short, the compact profile gives up its title, then its buttons */
+/*
+  When the room gets short, the compact profile gives up its title, then its
+  buttons, then its photo: one step at a time, only when the name would be
+  cut or the profile would run under the menu. web/header.js measures it and
+  sets the step (data-fit, 1 to 3) on every change of width; the room
+  depends on the language and on the size of the text, so no fixed width
+  can say it. Once the menu folds into its button, the buttons stay gone.
+  Without JavaScript, fixed widths do the same, with a margin.
+*/
+#compact-profile:is([data-fit="1"], [data-fit="2"], [data-fit="3"]) p:last-child,
+#compact-profile:is([data-fit="2"], [data-fit="3"]) ul,
+#compact-profile[data-fit="3"] .compact-photo {
+  display: none;
+}
+
 @media (max-width: 1280px) {
-  #compact-profile p:last-child {
+  html:not(.js) #compact-profile p:last-child {
     display: none;
   }
 }
 
 @media (max-width: 1190px) {
-  #compact-profile ul {
+  html:not(.js) #compact-profile ul {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  html:not(.js) .compact-photo {
     display: none;
   }
 }
