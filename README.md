@@ -32,6 +32,7 @@ Diagrams:
 - [How a page is rendered, and how its language is chosen](docs/diagrams/page-rendering-and-i18n.svg)
 - [From the command to the HTML pages](docs/diagrams/build-and-run.svg)
 - [From a commit to the site in production](docs/diagrams/ci-cd-and-deployment.svg)
+- [The server, and how it runs on its own](docs/diagrams/server-and-operations.svg)
 
 ## Run it locally
 

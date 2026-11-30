@@ -11,7 +11,7 @@
 <text x="54" y="203" font-size="12.5" font-weight="normal" fill="#475569" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="start">or, to generate:</text>
 <text x="54" y="223" font-size="12.5" font-weight="normal" fill="#1f2937" font-family="Consolas, Menlo, monospace" text-anchor="start">.\mvnw.cmd -B package quarkus:run</text>
 <text x="54" y="243" font-size="12.5" font-weight="normal" fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="start">JAVA_HOME → Temurin 25</text>
-<text x="54" y="263" font-size="12.5" font-weight="normal" fill="#475569" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="start">(.vscode/settings.json)</text>
+<text x="54" y="263" font-size="12.5" font-weight="normal" fill="#475569" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="start">(the JDK installed on the machine)</text>
 <rect x="400" y="110" width="300" height="170" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="2" filter="url(#sh)"/>
 <path d="M400.0,122.0 a12,12 0 0 1 12,-12 h276.0 a12,12 0 0 1 12,12 v21.0 h-300.0 z" fill="#4338ca"/><text x="414" y="136" font-size="15" font-weight="bold" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="start">Maven Wrapper → Maven</text>
 <text x="414" y="155" font-size="12.5" font-weight="normal" fill="#475569" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="start" font-style="italic">the build tool, at the version of the repo</text>
@@ -60,7 +60,7 @@
 <text x="54" y="571" font-size="12.5" font-weight="normal" fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="start">the page skeleton</text>
 <rect x="40" y="603" width="300" height="74" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="2" filter="url(#sh)"/>
 <path d="M40.0,615.0 a12,12 0 0 1 12,-12 h276.0 a12,12 0 0 1 12,12 v22.0 h-300.0 z" fill="#15803d"/><text x="54" y="629" font-size="15" font-weight="bold" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="start">data/</text>
-<text x="54" y="657" font-size="12.5" font-weight="normal" fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="start">shared data: data/i18n/*.yml</text>
+<text x="54" y="657" font-size="12.5" font-weight="normal" fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="start">the texts: data/&lt;subject&gt;/fr.yml, en.yml</text>
 <rect x="1110" y="110" width="250" height="250" rx="12" fill="#f9fafb" stroke="#9ca3af" stroke-width="2" filter="url(#sh)"/>
 <path d="M1110.0,122.0 a12,12 0 0 1 12,-12 h226.0 a12,12 0 0 1 12,12 v21.0 h-250.0 z" fill="#4b5563"/><text x="1124" y="136" font-size="15" font-weight="bold" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="start">Development mode</text>
 <text x="1124" y="155" font-size="12.5" font-weight="normal" fill="#475569" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="start" font-style="italic">quarkus:dev</text>
@@ -103,7 +103,7 @@
 <text x="40" y="760" font-size="16" font-weight="bold" fill="#0f172a" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="start">The steps</text>
 <circle cx="56" cy="781" r="13" fill="url(#badge)" stroke="#ffffff" stroke-width="2"/>
 <text x="56" y="786" font-size="14" font-weight="bold" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">1</text>
-<text x="82" y="786" font-size="13.5" font-weight="normal" fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="start">The terminal runs the Maven Wrapper, which starts Maven on Temurin 25 (JAVA_HOME of the VS Code terminals).</text>
+<text x="82" y="786" font-size="13.5" font-weight="normal" fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="start">The terminal runs the Maven Wrapper, which starts Maven on Temurin 25 (the JDK named by JAVA_HOME).</text>
 <circle cx="56" cy="809" r="13" fill="url(#badge)" stroke="#ffffff" stroke-width="2"/>
 <text x="56" y="814" font-size="14" font-weight="bold" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">2</text>
 <text x="82" y="814" font-size="13.5" font-weight="normal" fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="start">Maven reads pom.xml and downloads Quarkus and Roq into ~/.m2 the first time.</text>

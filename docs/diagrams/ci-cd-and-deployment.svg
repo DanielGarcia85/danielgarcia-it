@@ -40,7 +40,7 @@
 <text fill="#1f2937" font-family="Consolas, Menlo, monospace" font-weight="700" font-size="12" x="140.0" y="361">DanielGarcia85/danielgarcia-it</text>
 <text fill="#475569" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" font-size="11.5" x="770" y="361">public</text>
 <rect x="36" y="386" rx="12" width="520" height="121" stroke="#6366f1" stroke-width="2" fill="#eef2ff" filter="url(#sh)"/>
-<path d="M36.0,398.0 a12,12 0 0 1 12,-12 h496.0 a12,12 0 0 1 12,12 v18.0 h-520.0 z" fill="#4338ca"/><text fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" font-size="13" x="52" y="408">Five events start the workflow</text>
+<path d="M36.0,398.0 a12,12 0 0 1 12,-12 h496.0 a12,12 0 0 1 12,12 v18.0 h-520.0 z" fill="#4338ca"/><text fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" font-size="13" x="52" y="408">Five events start the workflow (a push: only if the site changed)</text>
 <text fill="#1f2937" font-family="Consolas, Menlo, monospace" font-size="11" x="52" y="430">push on develop</text>
 <text fill="#475569" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" x="236" y="430">tests and image, nothing published</text>
 <text fill="#1f2937" font-family="Consolas, Menlo, monospace" font-size="11" x="52" y="447">pull request to develop</text>
@@ -81,18 +81,20 @@
 <text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" x="290" y="608">installs Temurin 25, with the Maven cache</text>
 <text fill="#1f2937" font-family="Consolas, Menlo, monospace" font-size="11.5" x="82" y="626">./mvnw -B verify</text>
 <text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" x="290" y="626">the tests: pages, internal links, career data; a failure stops all</text>
-<text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" font-size="12.5" x="82" y="654">Job build, if the tests pass</text>
-<text fill="#1f2937" font-family="Consolas, Menlo, monospace" font-size="11.5" x="82" y="676">docker/login-action</text>
-<text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" x="290" y="676">signs in to the registry (not on pull requests)</text>
-<text fill="#1f2937" font-family="Consolas, Menlo, monospace" font-size="11.5" x="82" y="694">docker/metadata-action</text>
-<text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" x="290" y="694">works out the tags of the image</text>
-<text fill="#1f2937" font-family="Consolas, Menlo, monospace" font-size="11.5" x="82" y="712">docker/build-push-action</text>
-<text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" x="290" y="712">builds the image: SKIP_TESTS=true, pull: true</text>
-<line x1="52" y1="720" x2="768" y2="720" stroke="#9AA5B1" stroke-width="1"/>
-<text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" font-size="12" x="52" y="740">Push on develop, pull request:</text>
-<text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" x="270" y="740">tests and build, nothing published.</text>
-<text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" font-size="12" x="52" y="757">Push on main, Monday:</text>
-<text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" x="270" y="757">tests, build, then publication.</text>
+<text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" font-size="12.5" x="82" y="650">Job build, if the tests pass</text>
+<text fill="#1f2937" font-family="Consolas, Menlo, monospace" font-size="11.5" x="82" y="667">git log -1 --format=%s</text>
+<text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" x="290" y="667">reads the subject of the commit, for the console of the home page</text>
+<text fill="#1f2937" font-family="Consolas, Menlo, monospace" font-size="11.5" x="82" y="683">docker/login-action</text>
+<text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" x="290" y="683">signs in to the registry (not on pull requests)</text>
+<text fill="#1f2937" font-family="Consolas, Menlo, monospace" font-size="11.5" x="82" y="699">docker/metadata-action</text>
+<text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" x="290" y="699">works out the tags of the image</text>
+<text fill="#1f2937" font-family="Consolas, Menlo, monospace" font-size="11.5" x="82" y="715">docker/build-push-action</text>
+<text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" x="290" y="715">builds the image: SKIP_TESTS=true, COMMIT, SUBJECT, pull: true</text>
+<line x1="52" y1="724" x2="768" y2="724" stroke="#9AA5B1" stroke-width="1"/>
+<text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" font-size="12" x="52" y="742">Push on develop, pull request:</text>
+<text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" x="270" y="742">tests and build, nothing published.</text>
+<text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" font-size="12" x="52" y="759">Push on main, Monday:</text>
+<text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" x="270" y="759">tests, build, then publication.</text>
 <path d="M76 764 76 785" stroke="#6366f1" stroke-width="2.6" fill="none" stroke-linecap="round"/>
 <path d="M76 794 71 784 81 784Z" fill="#6366f1"/>
 <text fill="#1f2937" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" x="96" y="784">publication, from main only</text>
