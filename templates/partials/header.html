@@ -5,7 +5,8 @@
   Included by templates/layouts/page.html. A link that skips to the content,
   then the compact profile (photo, name, title, GitHub, LinkedIn, CV), the menu of
   the sections of the home page, the language switch and the theme button
-  (public/theme.js). On the projects page and on the About page, their menu
+  (public/theme.js). About leads to the About page itself, not to the panel
+  at the end of the home page. On the projects page and on the About page, their menu
   entry is marked as the current page (menu in their front matter; the
   other pages have no menu key, hence the or). Career
   opens a submenu of its three parts (web/submenu.js); without JavaScript,
@@ -37,7 +38,7 @@
         </ul>
       </li>
       <li><a href="{t.homeUrl}#skills">{t.skills}</a></li>
-      <li><a href="{t.homeUrl}#about"{#if page.data.menu.or('') == 'about'} aria-current="page"{/if}>{t.about}</a></li>
+      <li><a href="{t.aboutUrl}"{#if page.data.menu.or('') == 'about'} aria-current="page"{/if}>{t.about}</a></li>
     </ul>
   </nav>
   <nav class="language-switch" aria-label="{t.languageSwitch}">
