@@ -65,3 +65,16 @@ button.button {
   padding: 0;
   list-style: none;
 }
+
+/*
+  A download not ready yet: the button stays in place but does nothing, faded,
+  with "coming soon" as a tooltip. It is a span, not a link: nothing to click.
+*/
+.button-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.button-disabled:hover {
+  text-decoration: none;
+}

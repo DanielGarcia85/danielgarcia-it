@@ -113,10 +113,16 @@
   list-style: none;
 }
 
-.card-links a {
+.card-links :is(a, .link-disabled) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+/* A download not ready yet, on a card: in place, faded, nothing to click */
+.card-links .link-disabled {
+  color: var(--muted);
+  cursor: not-allowed;
 }
 
 /*

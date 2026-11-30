@@ -65,6 +65,8 @@ highlights: "Highlights"
 skills: "Skills"
 stack: "Technologies"
 download: "Download"
+# Tooltip of a download not ready yet, its button shown disabled
+downloadSoon: "Coming soon"
 play: "Play"
 
 # Titles of the two groups of the projects page

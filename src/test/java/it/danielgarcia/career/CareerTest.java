@@ -93,6 +93,7 @@ class CareerTest {
             assertEquals(a.site(), b.site(), "project " + a.id() + ": site");
             assertEquals(a.repository(), b.repository(), "project " + a.id() + ": repository");
             assertEquals(a.download(), b.download(), "project " + a.id() + ": download");
+            assertEquals(a.downloadSoon(), b.downloadSoon(), "project " + a.id() + ": downloadSoon");
             assertEquals(a.highlights().size(), b.highlights().size(), "project " + a.id() + ": highlights");
             assertEquals(a.skills().size(), b.skills().size(), "project " + a.id() + ": skills");
             assertEquals(a.stack(), b.stack(), "project " + a.id() + ": stack");
@@ -241,18 +242,18 @@ class CareerTest {
     void projectAddressWithoutHttpsIsRejected() {
         assertThrows(IllegalArgumentException.class, () -> new Project("test", "Test", "frame", null, "role",
                 "2026-01", null, false, "summary", "", List.of(), List.of(), List.of(),
-                null, "http://github.com/DanielGarcia85/test", null, null, null, null, null));
+                null, "http://github.com/DanielGarcia85/test", null, false, null, null, null, null));
     }
 
     @Test
     void gameOutsideThisSiteOrWithoutControlsIsRejected() {
         assertThrows(IllegalArgumentException.class, () -> new Project("test", "Test", "frame", null, "role",
                 "2026-01", null, false, "summary", "", List.of(), List.of(), List.of(),
-                null, null, null, "https://example.com/game/",
+                null, null, null, false, "https://example.com/game/",
                 List.of(new Control(List.of("W"), "climb")), null, null));
         assertThrows(IllegalArgumentException.class, () -> new Project("test", "Test", "frame", null, "role",
                 "2026-01", null, false, "summary", "", List.of(), List.of(), List.of(),
-                null, null, null, "/jeux/test/", null, null, null));
+                null, null, null, false, "/jeux/test/", null, null, null));
     }
 
     private static void assertSummary(String summary, String entry) {

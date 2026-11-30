@@ -13,7 +13,9 @@
   context, role and date in a first column, its skills and technologies in a
   second one. Every card shows the links of its project: Code, Site, Play
   (a version in the browser, field play) and Download. A link appears only
-  when its address is in the data: never a button that leads nowhere.
+  when its address is in the data: never a button that leads nowhere. A
+  download not ready yet (downloadSoon) stays visible, disabled, with
+  "coming soon" as a tooltip and for screen readers.
   Play opens a third dialog, the size of a large card, that loads the game
   of this site in a frame and unloads it when it closes (web/game.js), with
   its commands under it (field controls: keys and action), a full screen
@@ -91,7 +93,11 @@
         <li class="play-link"><a href="{project.play}" aria-haspopup="dialog" aria-controls="game-{project.id}">{#include partials/icons/play /} {t.play}</a></li>
       {/if}
       {#if project.download}
-        <li><a href="{project.download}" download>{#include partials/icons/download /} {t.download}</a></li>
+        {#if project.downloadSoon}
+          <li><span class="link-disabled" aria-disabled="true" title="{t.downloadSoon}">{#include partials/icons/download /} {t.download}<span class="visually-hidden"> ({t.downloadSoon})</span></span></li>
+        {#else}
+          <li><a href="{project.download}" download>{#include partials/icons/download /} {t.download}</a></li>
+        {/if}
       {/if}
     </ul>
   {/if}
@@ -168,7 +174,11 @@
               <li class="play-link"><a class="button button-primary" href="{project.play}" aria-haspopup="dialog" aria-controls="game-{project.id}">{#include partials/icons/play /} {t.play}</a></li>
             {/if}
             {#if project.download}
-              <li><a class="button button-primary" href="{project.download}" download>{#include partials/icons/download /} {t.download}</a></li>
+              {#if project.downloadSoon}
+                <li><span class="button button-primary button-disabled" aria-disabled="true" title="{t.downloadSoon}">{#include partials/icons/download /} {t.download}<span class="visually-hidden"> ({t.downloadSoon})</span></span></li>
+              {#else}
+                <li><a class="button button-primary" href="{project.download}" download>{#include partials/icons/download /} {t.download}</a></li>
+              {/if}
             {/if}
           </ul>
         </aside>
