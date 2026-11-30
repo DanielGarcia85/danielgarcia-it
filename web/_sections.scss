@@ -296,7 +296,8 @@ section > h2::before {
   Under 940 px, no console: it would cover the name. The text then takes the
   room of the console too, in a single column, up to 85 % of the band; the
   curve of the gradient moves right with it, so that the text still stays
-  on its faint part. The name and the title may take two lines each: the
+  on its faint part. Its last part has more stops, so that the curve stays
+  smooth on a narrow screen, where it is short. The name and the title may take two lines each: the
   photo no longer rises above them, it stands centered beside them.
 */
 @media (max-width: 939px) {
@@ -306,7 +307,10 @@ section > h2::before {
       color-mix(in srgb, var(--halo) 5%, var(--paper)) 40%,
       color-mix(in srgb, var(--halo) 9%, var(--paper)) 70%,
       color-mix(in srgb, var(--halo) 15%, var(--paper)) 85%,
-      color-mix(in srgb, var(--halo) 45%, var(--paper)) 93%,
+      color-mix(in srgb, var(--halo) 24%, var(--paper)) 89%,
+      color-mix(in srgb, var(--halo) 37%, var(--paper)) 92.5%,
+      color-mix(in srgb, var(--halo) 54%, var(--paper)) 95.5%,
+      color-mix(in srgb, var(--halo) 75%, var(--paper)) 98%,
       var(--halo) 100%;
 
     grid-template-columns: minmax(0, 1fr);
