@@ -286,13 +286,22 @@ section > h2::before {
 }
 
 /*
-  Under 940 px, no console: it would cover the name. The halo stays. The
-  name and the title may then take two lines each: the photo no longer
-  rises above them, it stands centered beside them.
+  Under 940 px, no console: it would cover the name. The text then takes the
+  room of the console too, in a single column; the halo shrinks to a band of
+  64 px on the right, where the gradient ends, so that the text never runs
+  over its dark part. The name and the title may take two lines each: the
+  photo no longer rises above them, it stands centered beside them.
 */
 @media (max-width: 939px) {
   #profile {
+    --halo-width: 64px;
+
+    grid-template-columns: minmax(0, 1fr);
     padding-block: 64px;
+  }
+
+  .profile-text {
+    max-width: min(80ch, 100% - var(--halo-width));
   }
 
   .profile-identity {
