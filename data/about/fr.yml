@@ -11,7 +11,9 @@
 # terminal: a line that starts with "$ " is a command, the same in both
 # languages, and can end with a comment after two spaces; a line that starts
 # with "# " is a comment; comments are translated. folded: true shows the
-# terminal closed. Never a server name, address or port here.
+# terminal closed. diagrams: links to the diagrams of docs/diagrams/ at the end
+# of the section (file, then the text of the link); the same files in both
+# languages. Never a server name, address or port here.
 
 # Panel "About this site" on the home page, the last section
 panel:
@@ -89,6 +91,15 @@ sections:
         - "$ ./mvnw quarkus:dev       # Linux, macOS"
         - "$ .\\mvnw.cmd quarkus:dev   # Windows (PowerShell)"
         - "# le site tourne sur http://localhost:8080"
+    diagrams:
+      - file: "pages-from-data.svg"
+        title: "Comment les pages sont construites à partir des données"
+      - file: "yaml-to-java-records.svg"
+        title: "Des données YAML aux records Java"
+      - file: "page-rendering-and-i18n.svg"
+        title: "Le rendu d’une page et le choix de sa langue"
+      - file: "build-and-run.svg"
+        title: "De la commande aux pages HTML"
 
   - id: "delivery"
     title: "Du commit à la production"
@@ -122,6 +133,9 @@ sections:
         - "#     docker compose up --detach --no-build  (nouveau conteneur si latest a changé)"
         - "#     docker image prune --force             (l’ancienne image est supprimée)"
         - "# → le site est en ligne, interrompu une ou deux secondes"
+    diagrams:
+      - file: "ci-cd-and-deployment.svg"
+        title: "Du commit à la production"
 
   - id: "tests"
     title: "Les tests"
@@ -141,6 +155,9 @@ sections:
     paragraphs:
       - "Le serveur est **fermé par défaut**. On s’y connecte en *SSH* **avec une clé uniquement** : ni mot de passe (`PasswordAuthentication no`), ni connexion directe en administrateur (`PermitRootLogin no`). **Deux pare-feu**, celui d’*Infomaniak* et celui du système (`ufw`), ne laissent passer que SSH et le web. `fail2ban` bloque les adresses qui multiplient les tentatives de connexion, et les **mises à jour de sécurité** du système s’installent automatiquement (`unattended-upgrades`)."
       - "Le conteneur du site n’est joignable que depuis le serveur lui-même. Le reverse proxy est **le seul point d’entrée** : il redirige tout vers **HTTPS**, avec *HSTS*. Les pages sont servies avec une **politique de sécurité de contenu stricte** (`Content-Security-Policy`) : **aucun script, aucune police et aucun traqueur** ne sont chargés depuis un autre site."
+    diagrams:
+      - file: "server-and-operations.svg"
+        title: "Le serveur et son exploitation"
 
   - id: "rollback"
     title: "Revenir en arrière"

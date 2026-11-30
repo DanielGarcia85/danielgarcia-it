@@ -132,3 +132,7 @@ privacyUrl: "/confidentialite/"
 
 # Line that opens a folded terminal on the About page
 terminal: "Voir dans le terminal"
+
+# Before the links to the diagrams at the end of a section of the About page: one, several
+diagram: "Schéma (en anglais) :"
+diagrams: "Schémas (en anglais) :"

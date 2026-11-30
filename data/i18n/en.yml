@@ -132,3 +132,7 @@ privacyUrl: "/en/privacy/"
 
 # Line that opens a folded terminal on the About page
 terminal: "Show in the terminal"
+
+# Before the links to the diagrams at the end of a section of the About page: one, several
+diagram: "Diagram:"
+diagrams: "Diagrams:"

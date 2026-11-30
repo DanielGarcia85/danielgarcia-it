@@ -48,6 +48,8 @@ class AboutTest {
             assertEquals(a.paragraphs().size(), b.paragraphs().size(), a.id() + ": paragraphs");
             assertEquals(a.items().size(), b.items().size(), a.id() + ": items");
             assertEquals(a.groups().size(), b.groups().size(), a.id() + ": groups");
+            assertEquals(a.diagrams().stream().map(Diagram::file).toList(), b.diagrams().stream().map(Diagram::file).toList(),
+                    a.id() + ": diagrams");
             for (int j = 0; j < a.groups().size(); j++) {
                 assertEquals(a.groups().get(j).technologies().size(), b.groups().get(j).technologies().size(),
                         a.id() + ": group " + j);

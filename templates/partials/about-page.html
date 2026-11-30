@@ -12,7 +12,9 @@
   card; the technologies are cards in the look of the console of the home
   page. Paragraphs, list items and roles of technologies accept Markdown:
   **keywords** in bold, `code` for a command or a setting, *names* of
-  products, services and protocols. In a terminal line, %tests% and
+  products, services and protocols. At the end of a section, links to the
+  diagrams of docs/diagrams/, opened on GitHub (main), in a new tab.
+  In a terminal line, %tests% and
   %skipped% become the numbers of data/tests.yml (cdi:tests), in the
   green of a success.
   Style: web/_about.scss.
@@ -61,6 +63,16 @@
       {#else}
         <pre class="console terminal"><code>{#for line in section.terminal.output}<span class="terminal-{line.kind}">{#if line.kind == 'command'}<span class="console-prompt">$</span> {/if}{#for part in cdi:tests.parts(line.text)}{#if part.count}<span class="terminal-count">{part.text}</span>{#else}{part.text}{/if}{/for}{#if line.comment}<span class="terminal-comment">{line.comment}</span>{/if}</span>{/for}</code></pre>
       {/if}
+    {/if}
+    {#if section.diagrams}
+      <div class="diagram-links">
+        <p>{#if section.diagrams.size > 1}{t.diagrams}{#else}{t.diagram}{/if}</p>
+        <ul>
+          {#for diagram in section.diagrams}
+            <li><a href="{site.data.repository}/blob/main/docs/diagrams/{diagram.file}" target="_blank" rel="noopener">{diagram.title} <span aria-hidden="true">↗</span>{#include partials/new-tab /}</a></li>
+          {/for}
+        </ul>
+      </div>
     {/if}
     {#if section.id == 'source-code'}
       <p class="source-link"><a class="button" href="{site.data.repository}" target="_blank" rel="noopener">{#include partials/icons/github /} {t.siteSource}{#include partials/new-tab /}</a></p>

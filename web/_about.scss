@@ -220,6 +220,34 @@ main > .about-section .console > code > span {
   font-weight: 600;
 }
 
+/*
+  Links to the diagrams of the repository, at the end of a section: a short
+  list under a label, each item behind an outlined diamond in the accent.
+*/
+.diagram-links {
+  margin-top: 16px;
+}
+
+.diagram-links > p {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.diagram-links > ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.diagram-links li {
+  margin: 4px 0;
+}
+
+.diagram-links li::before {
+  content: "◇ " / "";
+  color: var(--accent);
+}
+
 /* A number of tests in a line of the terminal: the green of a success, in bold */
 .terminal-count {
   color: var(--console-ok);
