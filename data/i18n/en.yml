@@ -84,6 +84,15 @@ mediaPrevious: "Previous image"
 mediaNext: "Next image"
 mediaShow: "Show image"
 
+# Game of a project, played in a dialog: full screen button, link to the game
+# alone in a tab, accessible name of the frame of the game (followed by its name),
+# accessible name of the list of its commands, word between two keys of a command
+playFullscreen: "Full screen"
+playNewTab: "Open in a tab"
+playControls: "Game controls"
+playOr: "or"
+playFrame: "Game"
+
 # Link from the projects section of the home page to the projects page
 allProjects: "See all projects"
 allProjectsUrl: "/en/projects/"

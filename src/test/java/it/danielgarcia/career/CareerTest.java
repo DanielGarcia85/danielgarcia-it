@@ -241,7 +241,18 @@ class CareerTest {
     void projectAddressWithoutHttpsIsRejected() {
         assertThrows(IllegalArgumentException.class, () -> new Project("test", "Test", "frame", null, "role",
                 "2026-01", null, false, "summary", "", List.of(), List.of(), List.of(),
-                null, "http://github.com/DanielGarcia85/test", null, null, null, null));
+                null, "http://github.com/DanielGarcia85/test", null, null, null, null, null));
+    }
+
+    @Test
+    void gameOutsideThisSiteOrWithoutControlsIsRejected() {
+        assertThrows(IllegalArgumentException.class, () -> new Project("test", "Test", "frame", null, "role",
+                "2026-01", null, false, "summary", "", List.of(), List.of(), List.of(),
+                null, null, null, "https://example.com/game/",
+                List.of(new Control(List.of("W"), "climb")), null, null));
+        assertThrows(IllegalArgumentException.class, () -> new Project("test", "Test", "frame", null, "role",
+                "2026-01", null, false, "summary", "", List.of(), List.of(), List.of(),
+                null, null, null, "/jeux/test/", null, null, null));
     }
 
     private static void assertSummary(String summary, String entry) {

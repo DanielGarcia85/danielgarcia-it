@@ -24,21 +24,28 @@ import java.util.List;
  * @param site        the address of the project online, or {@code null} if there is none
  * @param repository  the address of the public source code, or {@code null} if it is not public
  * @param download    the address of the installer or executable to download, or {@code null} if there is none
- * @param play        the address of a version that plays in the browser, or {@code null} if there is none
+ * @param play        the address of a version that plays in the browser, on this site (/jeux/skyburst/), or {@code null} if there is none
+ * @param controls    the commands of the game, shown under it, or {@code null} for a project without {@code play}
  * @param filters     the values of the project in the filters of the projects page, or {@code null} for none
  * @param media       the descriptions of its images, or {@code null} if it has none
  */
-public record Project(String id, String title, String frame, String client, String role, String completed, String grade, boolean featured, String summary, String description, List<String> highlights, List<String> skills, List<String> stack, String site, String repository, String download, String play, ProjectFilters filters, ProjectMedia media) {
+public record Project(String id, String title, String frame, String client, String role, String completed, String grade, boolean featured, String summary, String description, List<String> highlights, List<String> skills, List<String> stack, String site, String repository, String download, String play, List<Control> controls, ProjectFilters filters, ProjectMedia media) {
     /**
-     * Checks that the month is a valid ISO month and that every address starts with https://,
-     * so that a wrong date or a broken link fails the build.
+     * Checks that the month is a valid ISO month, that every address starts with https://,
+     * except the game, a page of this site, and that a game has its keys, so that a wrong
+     * date, a broken link or a game without instructions fails the build.
      */
     public Project {
         YearMonth.parse(completed);
         checkAddress(id, "site", site);
         checkAddress(id, "repository", repository);
         checkAddress(id, "download", download);
-        checkAddress(id, "play", play);
+        if (play != null && !play.matches("/[a-z0-9/-]+/")) {
+            throw new IllegalArgumentException(id + ": play must be a folder of this site, such as /jeux/skyburst/ (" + play + ")");
+        }
+        if ((play == null) != (controls == null || controls.isEmpty())) {
+            throw new IllegalArgumentException(id + ": play and controls go together");
+        }
     }
 
     /**

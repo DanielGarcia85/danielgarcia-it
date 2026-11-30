@@ -14,6 +14,10 @@
   second one. Every card shows the links of its project: Code, Site, Play
   (a version in the browser, field play) and Download. A link appears only
   when its address is in the data: never a button that leads nowhere.
+  Play opens a third dialog, the size of a large card, that loads the game
+  of this site in a frame and unloads it when it closes (web/game.js), with
+  its commands under it (field controls: keys and action), a full screen
+  button and a link to the game alone in a tab. Not on a phone: the game is played on a keyboard.
   The data attributes give the values of the project in each filter of the
   projects page, as written in its address (web/project-filters.js).
   In a highlight, %tests% and %skipped% become the numbers of
@@ -84,7 +88,7 @@
         <li><a href="{project.site}" target="_blank" rel="noopener">{#include partials/icons/globe /} {t.site}{#include partials/new-tab /}</a></li>
       {/if}
       {#if project.play}
-        <li><a href="{project.play}" target="_blank" rel="noopener">{#include partials/icons/play /} {t.play}{#include partials/new-tab /}</a></li>
+        <li class="play-link"><a href="{project.play}" aria-haspopup="dialog" aria-controls="game-{project.id}">{#include partials/icons/play /} {t.play}</a></li>
       {/if}
       {#if project.download}
         <li><a href="{project.download}" download>{#include partials/icons/download /} {t.download}</a></li>
@@ -161,7 +165,7 @@
               <li><a class="button button-primary" href="{project.site}" target="_blank" rel="noopener">{#include partials/icons/globe /} {t.site}{#include partials/new-tab /}</a></li>
             {/if}
             {#if project.play}
-              <li><a class="button button-primary" href="{project.play}" target="_blank" rel="noopener">{#include partials/icons/play /} {t.play}{#include partials/new-tab /}</a></li>
+              <li class="play-link"><a class="button button-primary" href="{project.play}" aria-haspopup="dialog" aria-controls="game-{project.id}">{#include partials/icons/play /} {t.play}</a></li>
             {/if}
             {#if project.download}
               <li><a class="button button-primary" href="{project.download}" download>{#include partials/icons/download /} {t.download}</a></li>
@@ -201,6 +205,26 @@
         </ul>
       </dialog>
     {/if}
+  {/if}
+  {#if project.play}
+    <dialog id="game-{project.id}" class="game" aria-labelledby="game-title-{project.id}" data-src="{project.play}" data-frame="{t.playFrame} {project.title}">
+      <div class="carousel-top">
+        <h3 id="game-title-{project.id}">{project.title}</h3>
+        <div class="game-actions">
+          <button class="game-fullscreen" type="button">{#include partials/icons/fullscreen /} {t.playFullscreen}</button>
+          <a class="game-tab" href="{project.play}" target="_blank" rel="noopener">{#include partials/icons/new-tab /} {t.playNewTab}{#include partials/new-tab /}</a>
+          <form method="dialog">
+            <button class="carousel-close" aria-label="{t.close}">{#include partials/icons/close /}</button>
+          </form>
+        </div>
+      </div>
+      <div class="game-stage"></div>
+      <ul class="game-controls" aria-label="{t.playControls}">
+        {#for control in project.controls}
+          <li>{#for key in control.keys}<kbd>{key}</kbd>{#if key_hasNext} {t.playOr} {/if}{/for} {control.action}</li>
+        {/for}
+      </ul>
+    </dialog>
   {/if}
 </article>
 {/let}

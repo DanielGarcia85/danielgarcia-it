@@ -1,0 +1,83 @@
+/*
+  public/jeux/skyburst/jouer.css
+  danielgarcia.it — Page of the game: the game as large as the window allows,
+  in its proportions (16:9), on the dark colour of the console of the site,
+  with a thin yellow bar while it loads. The colours are those of
+  web/_tokens.scss, written here as codes: this page does not load the style
+  of the site.
+*/
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: #0E1418;
+  color: #E4ECF0;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+#game {
+  display: block;
+  width: min(100vw, 100vh * 16 / 9);
+  height: min(100vh, 100vw * 9 / 16);
+  outline: none;
+}
+
+.game-progress {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(320px, 60vw);
+  height: 6px;
+  translate: -50% -50%;
+  appearance: none;
+  border: 0;
+  background: #2E3D47;
+  accent-color: #F2C14E;
+}
+
+.game-progress::-webkit-progress-bar {
+  background: #2E3D47;
+}
+
+.game-progress::-webkit-progress-value {
+  background: #F2C14E;
+}
+
+.game-progress::-moz-progress-bar {
+  background: #F2C14E;
+}
+
+.game-progress[hidden],
+.game-error[hidden] {
+  display: none;
+}
+
+.game-error {
+  position: fixed;
+  inset: 50% 16px auto 16px;
+  translate: 0 -50%;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.game-error p {
+  margin: 0 0 12px;
+}
+
+.game-error span {
+  display: block;
+  margin-top: 6px;
+  color: #A7B4BC;
+}
+
+.game-reason {
+  color: #A7B4BC;
+  font-size: 0.8125rem;
+}

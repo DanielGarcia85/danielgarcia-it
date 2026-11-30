@@ -52,6 +52,11 @@ RUN rm -rf /usr/share/nginx/html/*
 # Generated site, taken from the first stage
 COPY --from=build /app/target/roq /usr/share/nginx/html
 
+# The large files of the games (engine, data, scripts) are compressed once
+# here, next to the originals (.gz): Nginx sends that copy (nginx.conf)
+RUN find /usr/share/nginx/html/jeux -type f \( -name '*.wasm' -o -name '*.data' -o -name '*.js' \) \
+    -exec sh -c 'gzip -9 -c "$1" > "$1.gz"' _ {} \;
+
 # Our configuration replaces the default site of the image
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 

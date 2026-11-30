@@ -81,6 +81,8 @@ class SiteTest {
                 .body(containsString("/images/projets/ge-trouve/principale-800.webp 800w"))
                 .body(containsString("id=\"carousel-skyburst\""))
                 .body(containsString("04-partie.webm"))
+                .body(containsString("id=\"game-skyburst\" class=\"game\""))
+                .body(containsString("aria-controls=\"game-skyburst\""))
                 .body(not(containsString("%tests%")))
                 .body(containsString("class=\"filter-separator\""));
     }
@@ -164,6 +166,18 @@ class SiteTest {
                 .body(containsString("href=\"" + privacy + "\""))
                 .body(containsString("target=\"_blank\" rel=\"noopener\">"))
                 .body(containsString("class=\"visually-hidden\""));
+    }
+
+    @Test
+    void gameIsServed() {
+        given().get("/jeux/skyburst/").then()
+                .statusCode(200)
+                .body(containsString("Build/SkyBurst_Web.loader.js"))
+                .body(containsString("jouer.js"));
+        for (String file : new String[] { "jouer.js", "jouer.css", "Build/SkyBurst_Web.loader.js",
+                "Build/SkyBurst_Web.framework.js", "Build/SkyBurst_Web.wasm", "Build/SkyBurst_Web.data" }) {
+            given().head("/jeux/skyburst/" + file).then().statusCode(200);
+        }
     }
 
     @Test

@@ -8,7 +8,7 @@
 # with every change of the text.
 
 # Date of the last update, shown under the title
-updated: "Last updated: 25 November 2026"
+updated: "Last updated: 30 November 2026"
 
 # Sections of the page, in display order; id is the anchor of the section
 sections:
@@ -38,6 +38,7 @@ sections:
     title: "Cookies and local storage"
     paragraphs:
       - "The site **sets no cookie** and **uses no tracker**, so it asks for no consent. Only your choice of theme, light or dark, is kept in the local storage of your browser (`localStorage`), until you clear it. The language is in the address of the page. When you switch it, the place where you were in the page (the name of the section and an offset in pixels) is kept for a moment in the session storage of the browser (`sessionStorage`), then erased as soon as the page in the other language has opened. The font is served by the site itself, without any request to *Google* or another provider."
+      - "If you start the *SkyBurst* game from the projects page, your browser keeps its files (the engine and the images of the game, **no personal data**) in its local storage (`IndexedDB`), so that it starts faster the next time; they are deleted with the site’s data."
 
   - id: "security"
     title: "Security"

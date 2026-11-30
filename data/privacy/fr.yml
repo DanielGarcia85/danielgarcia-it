@@ -8,7 +8,7 @@
 # with every change of the text.
 
 # Date of the last update, shown under the title
-updated: "Dernière mise à jour : 25 novembre 2026"
+updated: "Dernière mise à jour : 30 novembre 2026"
 
 # Sections of the page, in display order; id is the anchor of the section
 sections:
@@ -38,6 +38,7 @@ sections:
     title: "Cookies et stockage local"
     paragraphs:
       - "Le site **ne pose aucun cookie**, **n’utilise aucun traceur** et ne demande donc aucun consentement. Seul votre choix de thème, clair ou sombre, est gardé dans le stockage local de votre navigateur (`localStorage`), jusqu’à ce que vous l’effaciez. La langue est dans l’adresse de la page. Quand vous en changez, l’endroit où vous étiez dans la page (le nom de la section et un décalage en pixels) est gardé un instant dans le stockage de session du navigateur (`sessionStorage`), puis effacé dès que la page dans l’autre langue s’est ouverte. La police est servie par le site lui-même, sans aucune requête vers *Google* ou un autre fournisseur."
+      - "Si vous lancez le jeu *SkyBurst* depuis la page des projets, votre navigateur garde ses fichiers (le moteur et les images du jeu, **aucune donnée personnelle**) dans son stockage local (`IndexedDB`), pour qu’il démarre plus vite la fois suivante ; ils s’effacent avec les données du site."
 
   - id: "security"
     title: "Sécurité"
