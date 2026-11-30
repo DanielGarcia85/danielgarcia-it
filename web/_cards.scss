@@ -307,6 +307,34 @@ dialog::backdrop {
 }
 
 /*
+  A number that follows the build (the number of tests): a rounded badge in
+  the accent, with a green dot as a status light, in the mono font.
+*/
+.live-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-family: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  font-size: 0.95em;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.live-count::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--live);
+  box-shadow: 0 0 0 3px var(--live-glow);
+}
+
+/*
   Emphasis in the text of a large card, as on the About page: a key fact in
   bold, in the color of the text (the lead of a highlight too); a command or
   a setting in the mono font, in a thin frame; the name of a technology, a

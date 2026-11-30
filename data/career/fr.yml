@@ -532,11 +532,11 @@ projects:
   - id: "danielgarcia-it"
     title: "danielgarcia.it"
     frame: "Projet personnel"
-    role: "Conception, développement, mise en production et exploitation, seul ; *Claude* comme assistant de développement."
+    role: "Conception, développement, mise en production et exploitation, de bout en bout."
     completed: "2026-11"
     featured: true
     summary: "Ce site : un CV et portfolio bilingue généré en statique par *Roq* sur *Quarkus* (Java 25), testé à chaque build et mis en production automatiquement sur mon serveur."
-    description: "Mon CV et mon portfolio en ligne, en français et en anglais, que j’ai conçus, développés et mis en production seul. J’ai choisi un générateur de site statique écrit en Java, *Roq* sur *Quarkus*, pour travailler dans l’écosystème que je vise et pour servir des pages simples et rapides, sans base de données. Le contenu est séparé du code, chaque build lance les tests, et la mise en production est automatique, de la pull request jusqu’au serveur."
+    description: "Mon CV et mon portfolio en ligne, en français et en anglais, que j’ai conçus, développés et mis en production. J’ai choisi un générateur de site statique écrit en Java, *Roq* sur *Quarkus*, pour travailler dans l’écosystème que je vise et pour servir des pages simples et rapides, sans base de données. Le contenu est séparé du code, chaque build lance les tests, et la mise en production est automatique, de la pull request jusqu’au serveur."
     highlights:
       - "**Générateur statique en Java** : *Roq* sur *Quarkus*, gabarits *Qute* ; tout le contenu (parcours, projets, textes) est dans des fichiers YAML lus par des records Java, en français et en anglais."
       - "**Tests à chaque build** : les %tests% tests génèrent le site entier et vérifient chaque page dans les deux langues, la parité des données et tous les liens internes ; un lien cassé bloque la mise en production."

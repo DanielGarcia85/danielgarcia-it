@@ -65,6 +65,9 @@
   --console-shadow: rgb(0 0 0 / 0.35);
   /* Close button of the dark dialogs (carousel, game): the red of the close buttons in the dark theme */
   --console-close: #FF8A80;
+  /* Status light of a number that follows the build (the badge of the number of tests), and its halo */
+  --live: #2E9E5B;
+  --live-glow: rgb(46 158 91 / 0.25);
   /* Edge and shadow of the round photo of the profile */
   --photo-edge: rgb(255 255 255 / 0.85);
   --photo-shadow: rgb(0 0 0 / 0.28);

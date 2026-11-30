@@ -26,6 +26,9 @@ homeUrl: "/en/"
 profilePhoto: "Portrait of Daniel Garcia"
 consoleProjects: "projects"
 
+# Tooltip of the badge of the number of tests, in a highlight of a project
+liveCount: "Number of tests of the last build"
+
 # Menu entry of the panel "About this site", and address of the About page
 about: "About"
 aboutUrl: "/en/about/"

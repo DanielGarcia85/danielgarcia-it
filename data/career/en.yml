@@ -532,11 +532,11 @@ projects:
   - id: "danielgarcia-it"
     title: "danielgarcia.it"
     frame: "Personal project"
-    role: "Design, development, deployment and operation, on my own; *Claude* as a development assistant."
+    role: "Design, development, deployment and operation, end to end."
     completed: "2026-11"
     featured: true
     summary: "This site: a bilingual CV and portfolio, generated as static pages by *Roq* on *Quarkus* (Java 25), tested on every build and deployed automatically to my server."
-    description: "My online CV and portfolio, in French and English, which I designed, built and put into production on my own. I chose a static site generator written in Java, *Roq* on *Quarkus*, to work in the ecosystem I am aiming for and to serve simple, fast pages, with no database. The content is kept apart from the code, every build runs the tests, and deployment is automatic, from the pull request to the server."
+    description: "My online CV and portfolio, in French and English, which I designed, built and put into production. I chose a static site generator written in Java, *Roq* on *Quarkus*, to work in the ecosystem I am aiming for and to serve simple, fast pages, with no database. The content is kept apart from the code, every build runs the tests, and deployment is automatic, from the pull request to the server."
     highlights:
       - "**Static generator in Java**: *Roq* on *Quarkus*, *Qute* templates; all the content (career, projects, texts) lives in YAML files read by Java records, in French and English."
       - "**Tests on every build**: the %tests% tests generate the whole site and check every page in both languages, the parity of the data and every internal link; a broken link blocks the release."

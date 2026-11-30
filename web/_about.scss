@@ -220,6 +220,12 @@ main > .about-section .console > code > span {
   font-weight: 600;
 }
 
+/* A number of tests in a line of the terminal: the green of a success, in bold */
+.terminal-count {
+  color: var(--console-ok);
+  font-weight: 700;
+}
+
 details.terminal {
   margin-top: 8px;
 }
