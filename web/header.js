@@ -5,7 +5,7 @@
 
 const header = document.querySelector("header");
 const compactProfile = document.getElementById("compact-profile");
-const profileLinks = document.querySelector("#profile > ul");
+const profileLinks = document.querySelector("#profile .button-list");
 
 if (header && compactProfile && profileLinks) {
   new IntersectionObserver(([entry]) => {
