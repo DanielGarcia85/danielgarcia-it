@@ -1,7 +1,8 @@
 # Visual direction
 
-The rules of the look of danielgarcia.it. Every style of the site follows them; a change of the
-look starts here, then goes into the CSS.
+The directions of the look of danielgarcia.it, and what is in place. They guide every style of
+the site, but they are directions, not rules to apply to the letter: when the site and this
+file disagree after a choice made on the real pages, the site is right, and this file follows.
 
 The mockups of `docs/mockups/` show these rules applied: `home.html` for the home page, and the
 two ideas kept for later (see [Kept for later](#kept-for-later)). Their texts are examples: the
@@ -18,7 +19,9 @@ terminal (my DevOps side), never as decoration alone.
 
 ### Grid
 
-- A 12-column grid, 1320 px wide at most, with 24 px gutters and 24 px side margins.
+- `<main>` is a grid of three columns: the content in the middle column, 1320 px wide at most
+  with 24 px gutters on each side; the bands that cross the whole width (the profile) span all
+  three. The header and the footer align their content the same way.
 - Running text is never wider than 80 characters.
 - The reading order is always the order of the HTML. Under 760 px wide, the projects go to one
   per row; under 900 px, the skills go to two columns.
@@ -30,8 +33,8 @@ terminal (my DevOps side), never as decoration alone.
 - **On the right, the menu, which never moves**: Profile, Projects, Career, Skills, About,
   then the FR | EN switch and the light / dark button. On the projects page and the About page,
   the entry of the page is bold and underlined (`aria-current="page"`).
-  - Profile goes back to the top of the page. About goes to the panel "About this site", the
-    same name as the About page it leads to.
+  - Profile goes back to the top of the home page. About leads to the About page itself; the
+    panel "About this site" at the end of the home page also leads there.
   - Career opens a small submenu of its three parts (Professional experience, Education,
     Certifications), just under the header, with the rule of the cards at the top. It closes
     after a choice, with Escape, with a click outside or when the focus leaves it. In the list
@@ -48,23 +51,23 @@ terminal (my DevOps side), never as decoration alone.
   - The light / dark button names the theme it switches to ("Dark" in the light theme, "Light"
     in the dark one). The buttons have a fixed width, so that nothing moves when the language or
     the theme changes.
-- **On the left, the compact profile**: small round photo, name, title, then GitHub, LinkedIn and
-  CV. It is hidden while the buttons of the large profile are on screen, and appears as soon as
-  they leave it. While hidden, its links are out of the keyboard order (they are already in the
-  large profile).
-- When the room gets short, the compact profile gives up its parts in this order, and never
-  the menu:
-  1. under 1280 px wide, the title;
-  2. under 1190 px, the GitHub, LinkedIn and CV buttons;
-  3. under 910 px, the menu entries fold into a "Menu" button, which opens them as a list under
-     the header (`aria-expanded`).
-
-  The photo and the name always stay.
-- The site has **two animations only**: the appearance of the compact profile (a fade of
-  0.2 s) and the lift of a project card on hover (0.2 s), both turned off when the visitor asks
-  for reduced motion (`prefers-reduced-motion`).
-- Without JavaScript, nothing breaks: the compact profile stays hidden and the menu stays
-  reachable.
+- **On the left, the compact profile**: small round photo (40 px), name, title, then GitHub,
+  LinkedIn, e-mail and CV. On the home page, it is hidden while the buttons of the large profile
+  are on screen, and appears as soon as they leave it; while hidden, its links are out of the
+  keyboard order (they are already in the large profile). On the other pages, it is always
+  there.
+- When the room gets short, the compact profile gives up its parts, one at a time, never the
+  menu: first its title, then its buttons, then its photo; the name always stays. It does so
+  only when the name would be cut or the profile would run under the menu: the room depends on
+  the language and on the size of the text, so it is measured (`web/header.js`), not set by
+  fixed widths. Under 910 px, the menu entries fold into a "Menu" button, which opens them as a
+  list under the header (`aria-expanded`); the buttons of the profile then stay gone, so that
+  nothing comes back while the window narrows. Without JavaScript, fixed widths do the same work.
+- The site has **three animations only**: the appearance of the compact profile (a fade of
+  0.2 s), the lift of a project card on hover (0.2 s) and the triangle of a folded terminal,
+  all turned off when the visitor asks for reduced motion (`prefers-reduced-motion`).
+- Without JavaScript, nothing breaks: the compact profile stays hidden on the home page and the
+  menu stays reachable.
 - The header never hides the element that has the keyboard focus (WCAG 2.4.11):
   `scroll-padding-top` keeps it below. On a low screen or under strong zoom, the header stops
   being fixed.
@@ -73,50 +76,59 @@ terminal (my DevOps side), never as decoration alone.
 ### Footer
 
 A dark band across the whole width, in the colors of the console, under a thick accent rule,
-in small text, on one line (choice of Daniel, 27.11.2026, in the spirit of MarkeTech): on the
-left, a link to the source code of the site; on the right, the privacy page and the copyright,
-"© <year> Daniel Garcia", the year of the build. Later, the version in production ("Live
-version: commit `ef92dfc`", the commit in the mono font, linked to that commit on GitHub) and
-its build date. No LinkedIn there: the footer is about the site itself; the profiles are in the
-header.
+in small text (choice of Daniel, 27.11.2026, in the spirit of MarkeTech): on the left, a link to
+the source code of the site, and under it, in the mono font, the version in production and the
+day of the build ("Version `sha-90f3fa1` · construite le 29.11.2026", the version linked to its
+commit on GitHub; "Version de développement" for a local build); on the right, the privacy page
+and the copyright, "© <year> Daniel Garcia", the year of the build. No LinkedIn there: the
+footer is about the site itself; the profiles are in the header. On a phone, the parts stack.
 
 ### Home page, in this order
 
 Every text of the home page comes from `data/contact/<lang>.yml` and `data/career/<lang>.yml`.
 
-1. **Profile**, visible without scrolling, on a band with the gradient (see [Style](#style)):
-   - on the left, the round photo (156 px, `--accent-fill` border), and next to it the name in
-     large type;
-   - under them, the title in `--accent`, the three paragraphs of the profile (with their
-     links), and three buttons: GitHub, LinkedIn, CV (PDF) in yellow;
-   - on the right, a console window, as high as the whole profile: a title bar
-     `daniel@vps: ~`, then these commands and their results:
+1. **Profile**, visible without scrolling, on a band with the gradient (see [Style](#style)), in
+   two columns:
+   - on the left, the text: the round photo (176 px, a white edge and a soft shadow) on the
+     left of the name in large type and of the title in `--accent`, their bottoms aligned, the
+     photo rising above them; then the three paragraphs of the profile (with their links), and
+     four buttons: GitHub, LinkedIn, the e-mail address, CV (PDF) in yellow;
+   - on the right, in the halo, a console window, as high as the text column, with rounded
+     corners, in a dark petrol close to the halo: a title bar `daniel@vps: ~`, then these
+     commands and their results:
 
      ```
      $ whoami                          daniel-garcia
      $ cat role.txt                    the title
-     $ ls -la projets/                 total, then one line per featured project
-     $ cat stack.txt                   java quarkus python django / vue docker linux nginx
-     $ git log -1 --oneline            the commit in production
+     $ ls projets/                     the featured projects, without this site
+     $ cat stack.txt                   docker docker-compose github-actions git
+                                       linux nginx caddy bitbucket-pipelines
+                                       java quarkus python django vue
+     $ git log -1 --oneline            the commit in production and its subject
      $ curl -sI https://danielgarcia.it   HTTP/2 200
      $ _
      ```
 
-     The commit and the answer of the server are real data of the site, built last. The console
-     is a picture of the site, not a terminal: it is read as text, and its title bar is hidden
-     from screen readers.
-   - Under 940 px wide, the console goes away, so that it never covers the name; the photo, the
-     name and the text stay. Under 640 px, the photo shrinks to 96 px.
-2. **Projects**, the largest section: the five featured projects as cards, **two per row**, the
-   last one alone on its row. Each card has its social preview image (1280 × 640, from
-   `public/images/projects/<id>.png`, once it exists), its name, its summary, its stack as tags,
-   and its links (Code, Site), only those that exist. On hover, the card lifts slightly; hovering
-   never opens anything. A click anywhere on the card, or on its "Details" button, opens a **large
-   card** (a native modal `<dialog>`) on the same page: the description first, then the context
-   (team projects always give the size of the team and my exact role), the client, the date
-   ("Built"), the grade, the highlights, the skills and the links (Code, Site, Download). It
-   closes with Escape, its red cross at the top right or a click around it. SkyBurst gets a filled "Play" button that opens its
-   player only once its Web build exists. Under the cards, a link to the projects page.
+     The stack puts DevOps first. The commit is real data of the site, the same as in the
+     footer; a line too long for the console ends with an ellipsis. The console is a picture of
+     the site, not a terminal: it is read as text, and its title bar is hidden from screen
+     readers.
+   - Under 940 px wide, the console goes away, so that it never covers the name; the text takes
+     a single column and the photo stands centered beside the name. Under 640 px, the photo
+     shrinks to 96 px.
+2. **Projects**, the largest section: the featured projects as cards, **two per row**, the last
+   one alone on its row if they are odd. Each card has the logo of the project, small in its top
+   right corner (none for this site), its name, its summary, its stack as tags, and its links
+   (Code, Site, Play, Download), only those that exist. A download whose file is not published
+   yet stays visible but disabled: faded, not a link, with "Coming soon" as a tooltip and for
+   screen readers. On hover, the card lifts slightly; hovering never opens anything. A click
+   anywhere on the card, or on its "Details" button, opens a **large card** (a native modal
+   `<dialog>`) on the same page: the description and the main image first, then the
+   highlights; on the right, the context (team projects always give the size of the team and my
+   exact role), the client, the date ("Built"), the grade, the skills and the links. It closes
+   with Escape, its red cross at the top right or a click around it. A number that follows the
+   build (the number of tests of the last build, on the card of this site) stands out in a small
+   badge, with a green light. Under the cards, a link to the projects page.
 3. **Career**, in three parts with their own titles: **Professional experience** first, then
    **Education**, then **Certifications**. Each title is a band on `--surface` with a 6 px
    `--accent-fill` rule on the left, the text in `--accent`. Each part is a list, most recent
@@ -156,15 +168,16 @@ header. Not on a phone, where two stacked titles would take too much of the scre
 - **Other projects**, in their order of importance: compact cards, without a large card, with
   the context, the role, the date, then the skills and the stack under their own headings.
 
-**Filters** (choices of Daniel, 28.11.2026), on the right of the title, under it below about
-960 px: five compact buttons (15 px text), Language, Frameworks and libraries, Database, Infra
+**Filters** (choices of Daniel, 28.11.2026), on the right of the title from 1000 px wide,
+under it below: five compact buttons (15 px text), Language, Frameworks and libraries, Database, Infra
 and DevOps, Domain. Each opens a panel with a search field (the typed letters marked on the
 name tint) and its values with checkboxes: the values shared by at least two projects first,
 the most shared first, a thin line, then the others in alphabetical order. The number next to
 a value is the number of projects left if it were chosen with the other filters; a value that
 would leave none is greyed out. Within one list the values add up, between lists they
-combine. Under the title: a tag per chosen value (removed with its cross), "2 projets sur 12"
-and "Tout effacer". The choice is in the address (`/projets/?langage=python&domaine=web`,
+combine. Under the buttons: a tag per chosen value (removed with its cross), "2 projets sur 13"
+and "Tout effacer". The bar of the filters stays under the header while the page scrolls, and
+the title of each group under the bar until the end of its group. The choice is in the address (`/projets/?langage=python&domaine=web`,
 `/en/projects/?language=python&domain=web`) and follows a language switch. The values are
 chosen by hand per project (`filters` in `data/career`), not taken from the stack. Hidden
 without JavaScript, where every project is shown.
@@ -184,7 +197,13 @@ are in `public/images/projets/<id>/` (`logo.*`, `principale.webp` and `principal
 `carrousel/01-….webp`; a language folder `fr/`, `en/` for projects shown in both languages);
 an image added there appears by itself, but must be described in the `media` field of the
 project in both data files, or the build fails. `/projets/#<id>` opens the large card of a
-project.
+project. The card of this site has no logo and no image.
+
+**Play** (SkyBurst): the link leads to the game alone (`/jeux/skyburst/`), which is what happens
+without JavaScript. With it, a third dialog, the size of a large card, in the colors of the
+console, loads the game in a frame and unloads it when it closes; under it, its commands as keys
+(`<kbd>`); a full screen button and a link to the game alone in a tab. Hidden on touch screens:
+the game is played on a keyboard.
 
 ### About and privacy pages
 
@@ -192,27 +211,32 @@ Every section is a card on `--surface` with a thick yellow rule on the left and 
 (01, 02…) in large, faint figures at the top right, decoration only. The About page opens with a
 larger introduction across the whole width; its technologies are four cards in the look of the
 console; some sections end with a terminal, open (the source code) or folded under a line "Show
-in the terminal" (a native `<details>`, with a yellow triangle). The privacy page shows the date
-of its last update in muted text under its title.
+in the terminal" (a native `<details>`, with a yellow triangle). Three sections (source code,
+delivery, server) end with links to the diagrams of `public/diagrams/`: each opens in a dialog,
+fitted to its width, then twice as large around the point clicked; without JavaScript, the link
+opens the file. The privacy page shows the date of its last update in muted text under its
+title.
 
 ## Style
 
 One style, two themes, switched by the button in the header. Both themes share every shape and
 every layout; the button only changes the values of the color tokens.
 
-- **The gradient of the profile is horizontal only**: from `--paper` to the dark petrol halo
-  (`#12313A`) at the right edge, the same halo in both themes. It ends on a straight line at the
-  bottom of the band, with no vertical fade. The halo is 512 px wide at most, 40 % of the screen
-  at most, so that it narrows smoothly with the screen; on large screens, it is where the
-  console goes. The gradient starts a little before the end of the text (an eighth of the width
-  of the halo) and overlaps its last words lightly; the text and the links keep a contrast of
-  at least 4.5:1 there. Under 640 px, the text takes the whole width and runs over the halo:
-  a deliberate exception to the contrast rule, accepted for the look (the end of some lines
-  falls to about 2:1, the links to about 1.5:1).
+- **The gradient of the profile is horizontal only, across the whole width**: a veil of the
+  dark petrol halo (`#12313A`, the same in both themes) mixed into `--paper`, faint on the left
+  under the text, growing slowly, then faster and faster towards the right edge, as a curve. It
+  ends on a straight line at the bottom of the band, with no vertical fade. Under the text, the
+  tint never passes 15 %, which keeps the links (`#0B6878`) at a contrast of at least 4.5:1.
+  The halo, on the right, is 512 px wide at most, 40 % of the screen at most, so that it narrows
+  smoothly with the screen; it is where the console stands. Under 940 px, the curve moves right
+  with the text, with more steps so that it stays smooth. Under 640 px, the text takes the whole
+  width and runs over the halo: a deliberate exception to the contrast rule, accepted for the
+  look (the end of some lines falls to about 2:1, the links to about 1.5:1).
 
 Shapes common to both themes:
 
-- Square corners everywhere, except the round photos.
+- Square corners everywhere, except the round photos and the consoles (profile, panel "About
+  this site", About page: 8 px); a terminal open under its line stays square where they meet.
 - Buttons with a 2 px border: outlined in `--ink` (GitHub, LinkedIn, theme, language), filled in
   yellow (CV), or filled in `--accent-fill` with white text and an `--accent-edge` border (main
   action of a section, current language).
@@ -258,8 +282,8 @@ WCAG 2.2, level AA, in both themes:
 - The focus is never hidden by the header (2.4.11).
 - Real text everywhere, never an image of text; correct heading structure; alternative text for
   every meaningful image; usable with a keyboard, with a screen reader and on a phone.
-- Nothing moves by itself: no slideshow, no carousel, no video that plays alone, no smooth
-  scrolling, no parallax.
+- Nothing moves by itself: the carousel of the images changes only on a click or a key, its
+  video plays only when asked; no smooth scrolling, no parallax.
 
 Lighthouse bases its accessibility scoring on axe (Deque) assessments; the target is a score of
 100 in both themes.
@@ -325,8 +349,7 @@ Where each accent token is used, and nowhere else:
   parts and of the groups of skills, the underline of the current menu entry, the focus
   indicator.
 - `--accent-fill`: filled buttons (main action of a section, current language), the rule at the
-  top of the cards and panels, the rule on the left of the career titles, the border of the
-  large photo.
+  top of the cards and panels, the rule on the left of the career titles.
 - `--accent-edge`: the border of filled buttons and of the current language.
 
 Lowest contrast, light / dark:
@@ -352,14 +375,18 @@ Colors of the style that are not part of the palette, checked against the same t
 | Name of a product, a service or a technology (About, privacy, large cards): tint behind the text | accent at 14 %, on the card | text keeps its own contrast |
 | Line under the title of a large card (`--muted-strong`) | between `--muted` and `--ink` | higher than `--muted` |
 | Console: title bar, separators | `#2E3D47` | decoration |
+| Console of the profile: background, title bar | `#123039`, `#24505C` | text 11.6, results 9.2, prompt 4.6, commands 8.3, success 8.7 |
+| Edge and shadow of the photo of the profile | white at 85 %, black at 28 % | decoration |
+| Light of a number that follows the build | `#2E9E5B` | decoration, the number keeps the text color |
 
-The console looks the same in both themes.
+The consoles look the same in both themes.
 
 ### Rules
 
-- One exception: the colors of a brand logo stay those of the brand, written in the logo itself
-  (the LinkedIn blue `#0A66C2` and white). The test of the color values skips
-  `templates/partials/icons/`.
+- Two exceptions. The colors of a brand logo stay those of the brand, written in the logo itself
+  (the LinkedIn blue `#0A66C2` and white): the test of the color values skips
+  `templates/partials/icons/`. The page of the game (`public/jeux/skyburst/jouer.css`), served
+  as it is without the style of the site, repeats the values of the tokens it needs.
 - **No color value outside the file of the color tokens, `web/_tokens.scss`.** The rest of the
   CSS uses only the roles (`var(--accent)`), never a code such as `#0B6878`. A test
   (`ColorTokensTest`) fails if a color value appears anywhere else in `web/` or `templates/`, so
@@ -367,7 +394,7 @@ The console looks the same in both themes.
 - Changing the palette means changing the values of this file only, in both themes, after
   checking their contrasts. Then, by hand, the elements that do not read the CSS:
   - the diagrams of `public/diagrams/`;
-  - the social preview images of the projects;
+  - the social preview image of the repository;
   - the favicon;
   - the `theme-color` meta tag.
 
