@@ -180,8 +180,23 @@
   background: var(--accent);
 }
 
+/*
+  While a dialog is open (large card, carousel, game, diagram), the page
+  behind it does not scroll: a wheel or a finger that leaves the dialog moves
+  nothing. The room of the scrollbar is kept at all times (scrollbar-gutter),
+  so that the page does not shift sideways when its scrollbar goes.
+*/
+html {
+  scrollbar-gutter: stable;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 /* Large card: a native modal dialog, closed with Escape, the cross or a click around it */
 dialog {
+  overscroll-behavior: contain;
   width: min(1000px, 100% - 2 * var(--gutter));
   max-height: calc(100% - 48px);
   padding: 0;

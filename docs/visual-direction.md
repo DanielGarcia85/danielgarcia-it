@@ -126,7 +126,9 @@ Every text of the home page comes from `data/contact/<lang>.yml` and `data/caree
    `<dialog>`) on the same page: the description and the main image first, then the
    highlights; on the right, the context (team projects always give the size of the team and my
    exact role), the client, the date ("Built"), the grade, the skills and the links. It closes
-   with Escape, its red cross at the top right or a click around it. A number that follows the
+   with Escape, its red cross at the top right or a click around it. While it is open, as while
+   any dialog of the site is open (carousel, game, diagram), the page behind it does not scroll,
+   and the room of the scrollbar is kept, so that nothing shifts. A number that follows the
    build (the number of tests of the last build, on the card of this site) stands out in a small
    badge, with a green light. Under the cards, a link to the projects page.
 3. **Career**, in three parts with their own titles: **Professional experience** first, then
