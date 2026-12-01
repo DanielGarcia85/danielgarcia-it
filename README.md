@@ -300,5 +300,7 @@ I built this site with the help of Claude (Anthropic) as a development assistant
 - **Content**: all rights reserved, not covered by the MIT license: the texts of the site
   (`content/`, `data/`), my photo, the CVs in PDF (`public/cv/`), the images of my projects
   (`public/images/`) and the Web build of SkyBurst (`public/jeux/`).
+- **Sound effects of SkyBurst**: from the Unity Asset Store, used in the game under the Asset
+  Store EULA; they are not mine and are not covered by the licenses above.
 - **Fonts**: Atkinson Hyperlegible Next and Mono, by the Braille Institute of America, under the
   SIL Open Font License 1.1 (`web/_fonts/OFL.txt`).
