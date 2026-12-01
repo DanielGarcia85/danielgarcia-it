@@ -1,0 +1,66 @@
+{!
+  templates/partials/projects-page.html
+  danielgarcia.it — Content of the projects page, in both languages
+  ───────────────────────────────────────────────────────────────────────────
+  Included by content/projets/index.html and content/en/projects/index.html.
+  Every project of data/career/<lang>.yml, in two groups and in the order of
+  the file: first the featured projects, then the other projects.
+  Under the title, the bar of the filters (one list per kind: language,
+  framework, database, infra, domain), with the values and totals computed
+  by Career.filters(), then the tags of the chosen values, the number of
+  projects shown and the button that clears them. On a wide screen the
+  filters sit on the line of the title; the bar stays under the header
+  while the page scrolls, and the title of each group stays under the bar
+  until the end of its group. The filters work in web/project-filters.js
+  and stay hidden without JavaScript, where every project is shown.
+  Style: web/_filters.scss.
+!}
+{#let career=cdi:career.get(page.data.lang) t=cdi:i18n.get(page.data.lang) filters=cdi:career.filters(page.data.lang)}
+<h1 class="projects-title">{t.projects}</h1>
+<div class="projects-bar">
+  <div class="project-filters" role="group" aria-label="{t.filters}" hidden>
+    {#for filter in filters}
+      <div class="filter" data-key="{filter.key}" data-label="{filter.label}" data-param="{filter.param}" data-other-param="{filter.otherParam}">
+        <button class="filter-button" type="button" aria-expanded="false" aria-controls="filter-{filter.key}">{filter.label}<span class="filter-badge" aria-hidden="true" hidden></span></button>
+        <div class="filter-panel" id="filter-{filter.key}" hidden>
+          <input type="search" placeholder="{filter.search}" aria-label="{filter.search}" autocomplete="off">
+          <ul>
+            {#for value in filter.values}
+              {#if value.separatorBefore}
+                <li class="filter-separator" role="presentation"></li>
+              {/if}
+              <li><label><input type="checkbox" value="{value.slug}" data-other="{value.otherSlug}"><span class="filter-name">{value.label}</span><span class="filter-total">{value.total}</span></label></li>
+            {/for}
+            <li class="filter-none" hidden>{t.filterNoResult}</li>
+          </ul>
+        </div>
+      </div>
+    {/for}
+  </div>
+  <div class="filter-status" data-remove="{t.filterRemove}" data-one="{t.filterCountOne}" data-none="{t.filterCountNone}" data-many="{t.filterCountMany}" hidden>
+    <ul class="filter-tags"></ul>
+    <p class="filter-count" aria-live="polite"></p>
+    <button class="filter-clear" type="button">{t.filterClear}</button>
+  </div>
+</div>
+<section aria-labelledby="featured-projects">
+  <h2 id="featured-projects">{t.featuredProjects}</h2>
+  <div class="cards">
+    {#for project in career.projects}
+      {#if project.featured}
+        {#include partials/project-card project=project /}
+      {/if}
+    {/for}
+  </div>
+</section>
+<section aria-labelledby="other-projects">
+  <h2 id="other-projects">{t.otherProjects}</h2>
+  <div class="cards">
+    {#for project in career.projects}
+      {#if !project.featured}
+        {#include partials/project-card project=project /}
+      {/if}
+    {/for}
+  </div>
+</section>
+{/let}

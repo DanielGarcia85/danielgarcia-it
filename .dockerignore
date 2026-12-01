@@ -20,7 +20,10 @@
 !data
 !templates
 
-# Files served as they are by Roq (the PDF of the CV)
+# Styles and scripts bundled by the Web Bundler
+!web
+
+# Files served as they are by Roq (CV, images, diagrams, game, theme script)
 !public
 
 # Tests of the generated site, run during the build

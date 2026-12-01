@@ -1,0 +1,9 @@
+# data/tests.yml
+# danielgarcia.it — number of tests of the last full local build
+# ─────────────────────────────────────────────────────────────────────────────
+# Written by the tests (src/test/java/it/danielgarcia/site/TestCountListener.java)
+# at the end of every ./mvnw verify where they all pass: do not edit by hand,
+# commit it with the rest. Read by src/main/java/it/danielgarcia/site/Tests.java
+# for the texts that quote it (%tests% and %skipped% in data/about, data/career).
+run: 50
+skipped: 1

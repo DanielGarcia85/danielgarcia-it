@@ -6,28 +6,28 @@
   Replaces the "page" layout of Roq's built-in theme. Each page gives, in its
   front matter, title, description, lang (fr or en) and translation (address
   of the same page in the other language), then only its own content.
-  Interface texts come from data/i18n/<lang>.yml.
+  The header and the footer come from templates/partials/, the job title of
+  the home page title from data/contact/<lang>.yml.
 !}
-{#let t=cdi:i18n.get(page.data.lang)}
+{#let contact=cdi:contact.get(page.data.lang)}
 <html lang="{page.data.lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {! Home page (its title is the site title): name and role. Other pages: page, then name. !}
-  <title>{#if page.title == site.title}{page.title} — {t.role}{#else}{page.title} — {site.title}{/if}</title>
+  <meta name="color-scheme" content="light dark">
+  {! Home page (its title is the site title): name and job title. Other pages: page, then name. !}
+  <title>{#if page.title == site.title}{page.title} — {contact.title}{#else}{page.title} — {site.title}{/if}</title>
   <meta name="description" content="{page.description}">
+  {! Before the page is drawn: applies the theme chosen earlier, without a flash !}
+  <script src="/theme.js"></script>
+  {#bundle /}
 </head>
 <body>
-  <nav aria-label="{t.languageSwitch}">
-    {#if page.data.lang == 'fr'}
-    <a href="{page.url}" aria-current="page">FR</a> / <a href="{page.data.translation}" hreflang="en" lang="en">EN</a>
-    {#else}
-    <a href="{page.data.translation}" hreflang="fr" lang="fr">FR</a> / <a href="{page.url}" aria-current="page">EN</a>
-    {/if}
-  </nav>
-  <main>
+  {#include partials/header /}
+  <main id="content">
     {#insert /}
   </main>
+  {#include partials/footer /}
 </body>
 </html>
 {/let}

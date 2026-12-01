@@ -1,0 +1,354 @@
+/*
+  web/_sections.scss
+  danielgarcia.it — The sections of the pages and the profile of the home page
+  ───────────────────────────────────────────────────────────────────────────
+  Rules of docs/visual-direction.md ("Home page", "Style"). Section titles
+  start with # in the mono font, as a Markdown heading: decoration only,
+  hidden from screen readers (the text after the slash is what they read),
+  and stand on a thin rule across the content.
+  The profile is a band across the whole width, with a horizontal gradient
+  towards the dark petrol halo on the right, where the console stands.
+*/
+
+main > section {
+  padding-block: 48px;
+}
+
+/* Title of a page other than the home page */
+main > h1 {
+  margin-top: 48px;
+}
+
+main > h1 + section {
+  padding-top: 16px;
+}
+
+section > h2 {
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+section > h2::before {
+  content: "# " / "";
+  color: var(--accent);
+  font-family: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+}
+
+/*
+  The three parts of the career (Professional experience, Education,
+  Certifications): a band on the surface color with a thick accent rule on
+  the left, like the facts of a large card, the title in the accent.
+*/
+#career .career-part > h3 {
+  margin: 0 0 16px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-left: 6px solid var(--accent-fill);
+  color: var(--accent);
+  font-size: 1.75rem;
+}
+
+/*
+  Sticky titles on the home page: the title of a section stays under the
+  header until the end of its section, and the title of a part of the
+  career stays under it until the end of its part. Position sticky keeps
+  each title inside its parent (the section, or the block of the part in
+  templates/partials/career.html), so it leaves with it. The title gets the
+  background of the page and covers the content that passes under it.
+  Not on a phone, where they would take too much of the screen, nor when
+  the header scrolls with the page (low screen, strong zoom, or no
+  JavaScript on a narrow screen: the class js of public/theme.js), nor for
+  the panel About this site, a short card. A link to an anchor, or the
+  focus, stops under the titles too (WCAG 2.4.11): the scroll padding
+  counts the title of the section, and the elements of the career the
+  title of their part.
+*/
+:root {
+  /* Height of a sticky section title: padding, one line of 40 px at 1.2, padding, rule */
+  --title-height: calc(12px + 2.5rem * 1.2 + 12px + 1px);
+}
+
+@media (min-width: 761px) and (min-height: 501px) {
+  html.js:has(#profile) {
+    scroll-padding-top: calc(var(--header-height) + var(--title-height) + 16px);
+  }
+
+  .js :is(#projects, #career, #skills) > h2 {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 5;
+    margin-top: -12px;
+    padding-top: 12px;
+    background: var(--paper);
+  }
+
+  .js #career .career-part > h3 {
+    position: sticky;
+    top: calc(var(--header-height) + var(--title-height));
+    z-index: 4;
+    /* The page color over its bottom margin: the text that passes under stops cleanly, 16 px lower */
+    box-shadow: 0 16px 0 var(--paper);
+  }
+
+  /*
+    A link to a section (the menu) puts its title where it sticks, right
+    under the header, and not lower: the scroll padding above counts the
+    title, so the section moves up by the title, the 16 px of the padding
+    and the 36 px of padding above its title (48 px, less the 12 px of the
+    title itself). A link to a part of the career puts its title where it
+    sticks, right under the title of the section. The anchor of a part is
+    its block, not its title: a sticky title is no longer in its place in the
+    page once the page has scrolled past it, and a link to it would stop at
+    the wrong place.
+  */
+  .js:has(#profile) main > section {
+    scroll-margin-top: calc(-1 * (var(--title-height) + 16px + 36px));
+  }
+
+  .js #career .career-part {
+    scroll-margin-top: -16px;
+  }
+
+  /* Under the title of the section and the title of the part: the height of a band */
+  .js #career .timeline-entry {
+    scroll-margin-top: calc(1.75rem * 1.2 + 20px);
+  }
+}
+
+/*
+  Profile of the home page. The right part of the band (the halo) stays free
+  for the console: 512 px at most, 40 % of the screen on smaller ones, so
+  that it narrows smoothly with the screen. The gradient spans the whole
+  width: a faint veil of the halo on the left, under the text, that grows
+  slowly, then faster and faster towards the right edge, as a curve (stops
+  on the width of the band). Under the text the halo never passes 15 %,
+  where the links keep a contrast of 4.5:1.
+  Two columns: the text on the left, the console in the halo on the right,
+  from the top of the name to the bottom of the buttons. The photo stands on
+  the left of the name and the title, its bottom on the bottom of the title,
+  and rises above the name without pushing it down; the band adds that rise
+  to its top padding, so that the photo never touches the header.
+*/
+#profile {
+  /* Width of the halo on the right */
+  --halo-width: min(512px, 40vw);
+  /* Side margin of the content */
+  --side: max(var(--gutter), (100% - var(--max-width)) / 2 + var(--gutter));
+  /* The gradient: a share of the halo mixed into the paper, along the width */
+  --veil: color-mix(in srgb, var(--halo) 3%, var(--paper)) 0%,
+    color-mix(in srgb, var(--halo) 5%, var(--paper)) 30%,
+    color-mix(in srgb, var(--halo) 9%, var(--paper)) 50%,
+    color-mix(in srgb, var(--halo) 16%, var(--paper)) 65%,
+    color-mix(in srgb, var(--halo) 32%, var(--paper)) 78%,
+    color-mix(in srgb, var(--halo) 62%, var(--paper)) 90%,
+    var(--halo) 100%;
+  /* Size of the photo, and of the name (the size of h1 in web/_base.scss) */
+  --photo-size: 176px;
+  --name-size: clamp(2.5rem, 4.6vw, 4.5rem);
+  /* Height of the name and the title: line of the name (1.2) and its margin (0.25), line of the title (1.3) */
+  --name-height: calc(var(--name-size) * 1.45 + 1.625rem * 1.3);
+  /* How far the photo rises above the name */
+  --photo-rise: max(0px, var(--photo-size) - var(--name-height));
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--halo-width);
+  grid-column: full;
+  padding-block: calc(64px + var(--photo-rise)) 64px;
+  /* Content aligned with the rest of the page, background across the whole width */
+  padding-inline: var(--side);
+  background: linear-gradient(to right, var(--veil));
+}
+
+.profile-text {
+  max-width: 80ch;
+}
+
+#profile h1 {
+  margin-bottom: 0.25em;
+  font-size: var(--name-size);
+}
+
+/* The job title, right under the name */
+#profile h1 + p {
+  margin: 0;
+  color: var(--accent);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/*
+  The photo, then the name and the title on its right, bottoms aligned. The
+  photo comes after the name in the page, so that a screen reader reads the
+  name first; order puts it first on the screen.
+*/
+.profile-identity {
+  display: flex;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 1.25em;
+}
+
+/*
+  The negative top margin, as large as the photo, takes its height out of
+  the line: the line keeps the height of the name and the title, and the
+  photo rises above them from its bottom.
+*/
+.profile-photo {
+  order: -1;
+  flex: none;
+  width: var(--photo-size);
+  height: var(--photo-size);
+  margin-top: calc(-1 * var(--photo-size));
+  border: 3px solid var(--photo-edge);
+  border-radius: 50%;
+  box-shadow: 0 10px 32px var(--photo-shadow);
+  object-fit: cover;
+}
+
+#profile .button-list {
+  margin-top: 24px;
+}
+
+/*
+  The console, centered in the halo, as high as the text column. Its colors
+  are the same in both themes: a dark petrol, close to the halo, rather than
+  the black of the other consoles; the text keeps a contrast of at least
+  4.5:1 on it. A line too long for its width (the subject of
+  the commit) ends with an ellipsis; a name of the list of projects is never
+  cut at its hyphen, nor a word of the stack.
+*/
+.profile-console {
+  display: flex;
+  flex-direction: column;
+  justify-self: center;
+  width: min(440px, 100% - 48px);
+  background: var(--console-petrol);
+  border: 1px solid var(--console-petrol-line);
+  border-radius: var(--console-radius);
+  box-shadow: 0 14px 40px var(--console-shadow);
+  color: var(--console-out);
+  font-family: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  font-size: 0.875rem;
+  /* The title bar keeps the rounded corners of the window */
+  overflow: hidden;
+}
+
+/* Title bar: three dots, then the user and the server */
+.profile-console-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 9px 12px;
+  background: var(--console-petrol-line);
+  color: var(--console-out);
+  font-size: 0.8125rem;
+}
+
+.profile-console-bar > span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--console-dots);
+}
+
+.profile-console-bar > span:last-child {
+  margin-right: 10px;
+}
+
+.profile-console pre {
+  flex: 1;
+  margin: 0;
+  padding: 14px 16px;
+  font-size: inherit;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.profile-console .console-prompt {
+  color: var(--console-prompt);
+}
+
+.profile-console .console-command {
+  color: var(--console-command);
+}
+
+.profile-console .console-cursor {
+  color: var(--console-ok);
+}
+
+.profile-console .console-word {
+  white-space: nowrap;
+}
+
+.profile-console .console-one-line {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+/*
+  Under 940 px, no console: it would cover the name. The text then takes the
+  room of the console too, in a single column, up to 85 % of the band; the
+  curve of the gradient moves right with it, so that the text still stays
+  on its faint part. Its last part has more stops, so that the curve stays
+  smooth on a narrow screen, where it is short. The name and the title may take two lines each: the
+  photo no longer rises above them, it stands centered beside them.
+*/
+@media (max-width: 939px) {
+  #profile {
+    --halo-width: 15%;
+    --veil: color-mix(in srgb, var(--halo) 3%, var(--paper)) 0%,
+      color-mix(in srgb, var(--halo) 5%, var(--paper)) 40%,
+      color-mix(in srgb, var(--halo) 9%, var(--paper)) 70%,
+      color-mix(in srgb, var(--halo) 15%, var(--paper)) 85%,
+      color-mix(in srgb, var(--halo) 24%, var(--paper)) 89%,
+      color-mix(in srgb, var(--halo) 37%, var(--paper)) 92.5%,
+      color-mix(in srgb, var(--halo) 54%, var(--paper)) 95.5%,
+      color-mix(in srgb, var(--halo) 75%, var(--paper)) 98%,
+      var(--halo) 100%;
+
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 64px;
+  }
+
+  .profile-text {
+    max-width: min(80ch, 100% - var(--halo-width));
+  }
+
+  .profile-identity {
+    align-items: center;
+  }
+
+  .profile-photo {
+    margin-top: 0;
+  }
+
+  .profile-console {
+    display: none;
+  }
+}
+
+/* On a phone, the text takes the whole width and runs over the halo; the photo shrinks */
+@media (max-width: 640px) {
+  #profile {
+    --photo-size: 96px;
+
+    display: block;
+    padding-block: 40px;
+    padding-inline: var(--gutter);
+  }
+
+  .profile-text {
+    max-width: none;
+  }
+
+  .profile-identity {
+    gap: 16px;
+  }
+}

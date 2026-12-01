@@ -1,0 +1,56 @@
+{!
+  templates/partials/header.html
+  danielgarcia.it — Header shared by every page, in both languages
+  ───────────────────────────────────────────────────────────────────────────
+  Included by templates/layouts/page.html. A link that skips to the content,
+  then the compact profile (photo, name, title, GitHub, LinkedIn, e-mail, CV), the menu of
+  the sections of the home page, the language switch and the theme button
+  (public/theme.js). About leads to the About page itself, not to the panel
+  at the end of the home page. On the projects page and on the About page, their menu
+  entry is marked as the current page (menu in their front matter; the
+  other pages have no menu key, hence the or). Career
+  opens a submenu of its three parts (web/submenu.js); without JavaScript,
+  it leads to the section. Texts come from data/contact/<lang>.yml and
+  data/i18n/<lang>.yml.
+!}
+{#let contact=cdi:contact.get(page.data.lang) t=cdi:i18n.get(page.data.lang)}
+<a class="skip-link" href="#content">{t.skipLink}</a>
+<header>
+  <div id="compact-profile"{#if page.title == site.title} hidden{/if}>
+    <img class="compact-photo" src="/images/profil/photo-320.webp" width="320" height="320" alt="">
+    <div>
+      <p><a href="{t.homeUrl}">{contact.name}</a></p>
+      <p>{contact.title}</p>
+    </div>
+    {#include partials/profile-links compact=true /}
+  </div>
+  <button type="button" id="menu-button" aria-expanded="false" aria-controls="menu">{t.menu}</button>
+  <nav id="menu" aria-label="{t.mainMenu}">
+    <ul>
+      <li><a href="{t.homeUrl}#profile">{t.profile}</a></li>
+      <li><a href="{t.homeUrl}#projects"{#if page.data.menu.or('') == 'projects'} aria-current="page"{/if}>{t.projects}</a></li>
+      <li class="submenu">
+        <a href="{t.homeUrl}#career" aria-controls="career-menu">{t.career}</a>
+        <ul id="career-menu">
+          <li><a href="{t.homeUrl}#experience">{t.experience}</a></li>
+          <li><a href="{t.homeUrl}#education">{t.education}</a></li>
+          <li><a href="{t.homeUrl}#certifications">{t.certifications}</a></li>
+        </ul>
+      </li>
+      <li><a href="{t.homeUrl}#skills">{t.skills}</a></li>
+      <li><a href="{t.aboutUrl}"{#if page.data.menu.or('') == 'about'} aria-current="page"{/if}>{t.about}</a></li>
+    </ul>
+  </nav>
+  <nav class="language-switch" aria-label="{t.languageSwitch}">
+    {#if page.data.lang == 'fr'}
+      <a href="{page.url}" aria-current="page">FR</a><a href="{page.data.translation}" hreflang="en" lang="en">EN</a>
+    {#else}
+      <a href="{page.data.translation}" hreflang="fr" lang="fr">FR</a><a href="{page.url}" aria-current="page">EN</a>
+    {/if}
+  </nav>
+  <button type="button" id="theme-switch" hidden
+    data-dark="{t.themeDark}" data-dark-label="{t.themeDarkLabel}"
+    data-light="{t.themeLight}" data-light-label="{t.themeLightLabel}">{t.themeDark}
+  </button>
+</header>
+{/let}

@@ -1,0 +1,95 @@
+{!
+  templates/partials/about-page.html
+  danielgarcia.it — About page, in both languages
+  ───────────────────────────────────────────────────────────────────────────
+  Included by content/a-propos/index.html and content/en/about/index.html.
+  Every text comes from data/about/<lang>.yml: the introduction, then each
+  section in the order of the file, with its paragraphs, its list and its
+  groups of technologies, then its terminal: open, or folded under a line
+  that opens it (a native details element, which needs no JavaScript). The
+  link to the repository is in the footer, and also, as a button, at the
+  end of the section of the source code. Every section is a numbered
+  card; the technologies are cards in the look of the console of the home
+  page. Paragraphs, list items and roles of technologies accept Markdown:
+  **keywords** in bold, `code` for a command or a setting, *names* of
+  products, services and protocols. At the end of a section, links to the
+  diagrams of public/diagrams/: web/diagrams.js opens each one in the dialog
+  at the end of the page, fitted to its width, then twice as large around
+  the point clicked; without JavaScript, the link opens the file itself.
+  In a terminal line, %tests% and
+  %skipped% become the numbers of data/tests.yml (cdi:tests), in the
+  green of a success.
+  Style: web/_about.scss.
+!}
+{#let about=cdi:about.get(page.data.lang) t=cdi:i18n.get(page.data.lang)}
+<h1>{page.title}</h1>
+<div class="about-intro">
+  {#for paragraph in about.intro}
+    {paragraph.markdownify}
+  {/for}
+</div>
+{#for section in about.sections}
+  <section id="{section.id}" class="about-section{#if section.groups} about-technologies{/if}" aria-labelledby="{section.id}-title">
+    <h2 id="{section.id}-title">{section.title}</h2>
+    {#for paragraph in section.paragraphs}
+      {paragraph.markdownify}
+    {/for}
+    {#if section.items}
+      <ul>
+        {#for item in section.items}
+          <li>{item.markdownify}</li>
+        {/for}
+      </ul>
+    {/if}
+    {#if section.groups}
+      <div class="technology-groups">
+        {#for group in section.groups}
+          <div class="technology-group">
+            <h3>{group.title}</h3>
+            <dl>
+              {#for technology in group.technologies}
+                <dt>{technology.name}</dt>
+                <dd>{technology.role.markdownify}</dd>
+              {/for}
+            </dl>
+          </div>
+        {/for}
+      </div>
+    {/if}
+    {#if section.terminal}
+      {#if section.terminal.folded}
+        <details class="terminal">
+          <summary>{t.terminal}</summary>
+          <pre class="console"><code>{#for line in section.terminal.output}<span class="terminal-{line.kind}">{#if line.kind == 'command'}<span class="console-prompt">$</span> {/if}{#for part in cdi:tests.parts(line.text)}{#if part.count}<span class="terminal-count">{part.text}</span>{#else}{part.text}{/if}{/for}{#if line.comment}<span class="terminal-comment">{line.comment}</span>{/if}</span>{/for}</code></pre>
+        </details>
+      {#else}
+        <pre class="console terminal"><code>{#for line in section.terminal.output}<span class="terminal-{line.kind}">{#if line.kind == 'command'}<span class="console-prompt">$</span> {/if}{#for part in cdi:tests.parts(line.text)}{#if part.count}<span class="terminal-count">{part.text}</span>{#else}{part.text}{/if}{/for}{#if line.comment}<span class="terminal-comment">{line.comment}</span>{/if}</span>{/for}</code></pre>
+      {/if}
+    {/if}
+    {#if section.diagrams}
+      <div class="diagram-links">
+        <p>{#if section.diagrams.size > 1}{t.diagrams}{#else}{t.diagram}{/if}</p>
+        <ul>
+          {#for diagram in section.diagrams}
+            <li><a href="/diagrams/{diagram.file}" data-diagram aria-haspopup="dialog">{diagram.title}</a></li>
+          {/for}
+        </ul>
+      </div>
+    {/if}
+    {#if section.id == 'source-code'}
+      <p class="source-link"><a class="button" href="{site.data.repository}" target="_blank" rel="noopener">{#include partials/icons/github /} {t.siteSource}{#include partials/new-tab /}</a></p>
+    {/if}
+  </section>
+{/for}
+<dialog class="diagram" aria-labelledby="diagram-title">
+  <div class="large-card-head">
+    <h3 id="diagram-title"></h3>
+    <form method="dialog">
+      <button class="close-button" aria-label="{t.close}" autofocus>{#include partials/icons/close /}</button>
+    </form>
+  </div>
+  <div class="diagram-view" tabindex="0" role="button" aria-pressed="false" aria-label="{t.diagramZoom}">
+    <img alt="">
+  </div>
+</dialog>
+{/let}

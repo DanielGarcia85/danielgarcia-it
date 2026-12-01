@@ -33,8 +33,14 @@ RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -DskipTests=${SKIP_TESTS} pack
 # Generation. Roq's batch mode is fixed when the application is built, not when
 # it starts: the application is built again with it, without running the tests
 # a second time, then started; it writes every page into target/roq and stops.
+# COMMIT, given by the workflow, is the commit built: the footer shows it as the
+# version of the site (sha- and its first seven digits). Empty, the footer says
+# it is a development version. SUBJECT is the first line of its message, shown
+# by the console of the profile with the commit.
+ARG COMMIT=
+ARG SUBJECT=
 RUN --mount=type=cache,target=/root/.m2 \
-    QUARKUS_ROQ_GENERATOR_BATCH=true ./mvnw -B -DskipTests package quarkus:run
+    SITE_COMMIT="${COMMIT}" SITE_SUBJECT="${SUBJECT}" QUARKUS_ROQ_GENERATOR_BATCH=true ./mvnw -B -DskipTests package quarkus:run
 
 # ── Stage 2: serve the generated site ─────────────────────────────────────────
 
@@ -47,6 +53,11 @@ RUN rm -rf /usr/share/nginx/html/*
 
 # Generated site, taken from the first stage
 COPY --from=build /app/target/roq /usr/share/nginx/html
+
+# The large files of the games (engine, data, scripts) are compressed once
+# here, next to the originals (.gz): Nginx sends that copy (nginx.conf)
+RUN find /usr/share/nginx/html/jeux -type f \( -name '*.wasm' -o -name '*.data' -o -name '*.js' \) \
+    -exec sh -c 'gzip -9 -c "$1" > "$1.gz"' _ {} \;
 
 # Our configuration replaces the default site of the image
 COPY nginx.conf /etc/nginx/conf.d/default.conf

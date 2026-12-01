@@ -30,6 +30,7 @@ on:
       - "content/**"
       - "data/**"
       - "templates/**"
+      - "web/**"
       - "public/**"
       - "src/**"
       - "nginx.conf"
@@ -104,6 +105,12 @@ jobs:
       - name: Check out the code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # Read the subject of the commit built (the first line of its message),
+      # for the console of the profile
+      - name: Read the subject of the commit
+        id: commit
+        run: echo "subject=$(git log -1 --format=%s)" >> "$GITHUB_OUTPUT"
+
       # Sign in to the registry with the temporary token of the workflow. Not
       # for a pull request: nothing is published, and the token of a pull
       # request opened by Dependabot can only read.
@@ -141,7 +148,12 @@ jobs:
           DOCKER_BUILD_RECORD_UPLOAD: false
         with:
           context: .
-          build-args: SKIP_TESTS=true
+          # The commit built, shown as the version of the site in its footer,
+          # and its subject, shown with it in the console of the profile
+          build-args: |
+            SKIP_TESTS=true
+            COMMIT=${{ github.sha }}
+            SUBJECT=${{ steps.commit.outputs.subject }}
           # Always fetch the newest version of the base images, even if the
           # machine already holds an older one
           pull: true

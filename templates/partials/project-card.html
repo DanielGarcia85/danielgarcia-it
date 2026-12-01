@@ -1,0 +1,240 @@
+{!
+  templates/partials/project-card.html
+  danielgarcia.it — Card of one project
+  ───────────────────────────────────────────────────────────────────────────
+  Included once per project, with the project as parameter:
+  {#include partials/project-card project=project /}. A featured project has
+  a Details button and a large card (a dialog) with all its details: a header
+  that stays at the top with the name and the close cross, then the
+  description and the highlights on the left, the facts, the skills and the
+  links on the right, in a column that scrolls with the text until its last
+  button is in view, then stays there.
+  A project of the archive has a compact card: under its summary, its
+  context, role and date in a first column, its skills and technologies in a
+  second one. Every card shows the links of its project: Code, Site, Play
+  (a version in the browser, field play) and Download. A link appears only
+  when its address is in the data: never a button that leads nowhere. A
+  download not ready yet (downloadSoon) stays visible, disabled, with
+  "coming soon" as a tooltip and for screen readers.
+  Play opens a third dialog, the size of a large card, that loads the game
+  of this site in a frame and unloads it when it closes (web/game.js), with
+  its commands under it (field controls: keys and action), a full screen
+  button and a link to the game alone in a tab. Not on a phone: the game is played on a keyboard.
+  The data attributes give the values of the project in each filter of the
+  projects page, as written in its address (web/project-filters.js).
+  In a highlight, %tests% and %skipped% become the numbers of
+  data/tests.yml (cdi:tests), in a badge that shows they follow the build.
+  Images (src/main/java/it/danielgarcia/site/ProjectImages.java): the logo
+  of the project, small in the top right corner of the card and next to the
+  title of the large card; in the large card, between the description and
+  the highlights, the main image with its description in small print, and a
+  button that opens the carousel: a second dialog, the size of the large
+  card, with every image of the project, its arrows and its thumbnails
+  (web/carousel.js). An image of the carousel opens alone in a new tab, to
+  zoom on it on a phone. Style: web/_cards.scss, web/_media.scss.
+!}
+{#let t=cdi:i18n.get(page.data.lang) gallery=cdi:images.of(project, page.data.lang)}
+<article class="card" aria-labelledby="project-{project.id}" data-language="{project.filterSlugs('language')}" data-framework="{project.filterSlugs('framework')}" data-database="{project.filterSlugs('database')}" data-infra="{project.filterSlugs('infra')}" data-domain="{project.filterSlugs('domain')}">
+  {#if gallery.logo}
+    <img class="card-logo" src="{gallery.logo}" alt="" width="36" height="36">
+  {/if}
+  <h3 id="project-{project.id}">{project.title}</h3>
+  {project.summary.markdownify}
+  {#if !project.featured}
+    <div class="card-columns">
+      <dl>
+        <dt>{t.frame}</dt>
+        <dd>{project.frame}</dd>
+        {#if project.client}
+          <dt>{t.client}</dt>
+          <dd>{project.client.markdownify}</dd>
+        {/if}
+        <dt>{t.role}</dt>
+        <dd>{project.role.markdownify}</dd>
+        <dt>{t.completed}</dt>
+        <dd>{project.completedLabel}</dd>
+      </dl>
+      <div>
+        {#if project.skills}
+          <h4>{t.skills}</h4>
+          <ul class="tags">
+            {#for skill in project.skills}
+              <li>{skill}</li>
+            {/for}
+          </ul>
+        {/if}
+        {#if project.stack}
+          <h4>{t.stack}</h4>
+          <ul class="tags">
+            {#for technology in project.stack}
+              <li>{technology}</li>
+            {/for}
+          </ul>
+        {/if}
+      </div>
+    </div>
+  {/if}
+  {#if project.featured && project.stack}
+    <ul class="tags">
+      {#for technology in project.stack}
+        <li>{technology}</li>
+      {/for}
+    </ul>
+  {/if}
+  {#if project.repository || project.site || project.download || project.play}
+    <ul class="card-links">
+      {#if project.repository}
+        <li><a href="{project.repository}" target="_blank" rel="noopener">{#include partials/icons/github /} {t.code}{#include partials/new-tab /}</a></li>
+      {/if}
+      {#if project.site}
+        <li><a href="{project.site}" target="_blank" rel="noopener">{#include partials/icons/globe /} {t.site}{#include partials/new-tab /}</a></li>
+      {/if}
+      {#if project.play}
+        <li class="play-link"><a href="{project.play}" aria-haspopup="dialog" aria-controls="game-{project.id}">{#include partials/icons/play /} {t.play}</a></li>
+      {/if}
+      {#if project.download}
+        {#if project.downloadSoon}
+          <li><span class="link-disabled" aria-disabled="true" title="{t.downloadSoon}">{#include partials/icons/download /} {t.download}<span class="visually-hidden"> ({t.downloadSoon})</span></span></li>
+        {#else}
+          <li><a href="{project.download}" download>{#include partials/icons/download /} {t.download}</a></li>
+        {/if}
+      {/if}
+    </ul>
+  {/if}
+  {#if project.featured}
+    <button class="button button-primary" type="button" aria-haspopup="dialog" aria-controls="details-{project.id}">{t.open}</button>
+    <dialog id="details-{project.id}" class="large-card" aria-labelledby="details-title-{project.id}">
+      <div class="large-card-head">
+        <div>
+          <div class="large-card-title">
+            {#if gallery.logo}
+              <img src="{gallery.logo}" alt="" width="48" height="48">
+            {/if}
+            <h3 id="details-title-{project.id}">{project.title}</h3>
+          </div>
+          {project.summary.markdownify}
+        </div>
+        <form method="dialog">
+          <button class="close-button" aria-label="{t.close}" autofocus>{#include partials/icons/close /}</button>
+        </form>
+      </div>
+      <div class="large-card-body">
+        <div>
+          <h4>{t.overview}</h4>
+          {project.description.markdownify}
+          {#if gallery.main}
+            <figure class="project-media">
+              <img src="{gallery.main}" srcset="{gallery.main800} 800w, {gallery.main} 1600w" sizes="(max-width: 900px) 100vw, 640px" alt="{gallery.mainAlt}" loading="lazy">
+              <figcaption>
+                <p aria-hidden="true">{gallery.mainAlt}</p>
+                {#if gallery.slides.size > 1}
+                  <button class="media-open" type="button" aria-haspopup="dialog" aria-controls="carousel-{project.id}">{gallery.label(t.mediaMore, t.mediaMoreOne, t.mediaMoreVideo)}<span aria-hidden="true"> →</span></button>
+                {/if}
+              </figcaption>
+            </figure>
+          {/if}
+          <h4>{t.highlights}</h4>
+          <ul class="highlights">
+            {#for highlight in project.highlights}
+              <li>{cdi:tests.badge(highlight, t.liveCount).markdownify}</li>
+            {/for}
+          </ul>
+        </div>
+        <aside>
+          <dl>
+            <dt>{t.frame}</dt>
+            <dd>{project.frame}</dd>
+            {#if project.client}
+              <dt>{t.client}</dt>
+              <dd>{project.client.markdownify}</dd>
+            {/if}
+            <dt>{t.role}</dt>
+            <dd>{project.role.markdownify}</dd>
+            <dt>{t.completed}</dt>
+            <dd>{project.completedLabel}</dd>
+            {#if project.grade}
+              <dt>{t.grade}</dt>
+              <dd>{project.grade}</dd>
+            {/if}
+          </dl>
+          <h4>{t.skills}</h4>
+          <ul class="tags">
+            {#for skill in project.skills}
+              <li>{skill}</li>
+            {/for}
+          </ul>
+          <ul class="button-list">
+            {#if project.repository}
+              <li><a class="button button-highlight" href="{project.repository}" target="_blank" rel="noopener">{#include partials/icons/github /} {t.code}{#include partials/new-tab /}</a></li>
+            {/if}
+            {#if project.site}
+              <li><a class="button button-primary" href="{project.site}" target="_blank" rel="noopener">{#include partials/icons/globe /} {t.site}{#include partials/new-tab /}</a></li>
+            {/if}
+            {#if project.play}
+              <li class="play-link"><a class="button button-primary" href="{project.play}" aria-haspopup="dialog" aria-controls="game-{project.id}">{#include partials/icons/play /} {t.play}</a></li>
+            {/if}
+            {#if project.download}
+              {#if project.downloadSoon}
+                <li><span class="button button-primary button-disabled" aria-disabled="true" title="{t.downloadSoon}">{#include partials/icons/download /} {t.download}<span class="visually-hidden"> ({t.downloadSoon})</span></span></li>
+              {#else}
+                <li><a class="button button-primary" href="{project.download}" download>{#include partials/icons/download /} {t.download}</a></li>
+              {/if}
+            {/if}
+          </ul>
+        </aside>
+      </div>
+    </dialog>
+    {#if gallery.slides.size > 1}
+      <dialog id="carousel-{project.id}" class="carousel" aria-labelledby="carousel-title-{project.id}">
+        <div class="carousel-top">
+          <h3 id="carousel-title-{project.id}">{project.title} <span class="carousel-count" aria-live="polite"></span></h3>
+          <form method="dialog">
+            <button class="carousel-close" aria-label="{t.close}">{#include partials/icons/close /}</button>
+          </form>
+        </div>
+        <div class="carousel-stage">
+          <button class="carousel-nav carousel-previous" type="button" aria-label="{t.mediaPrevious}"><span aria-hidden="true">←</span></button>
+          <ul class="carousel-slides">
+            {#for slide in gallery.slides}
+              <li hidden>
+                {#if slide.video}
+                  <video controls playsinline preload="none"{#if slide.poster} data-poster="{slide.poster}"{/if} aria-label="{slide.alt}"><source src="{slide.src}" type="{slide.type}"></video>
+                {#else}
+                  <a href="{slide.src}" target="_blank" rel="noopener"><img src="{slide.src}" alt="{slide.alt}" loading="lazy">{#include partials/new-tab /}</a>
+                {/if}
+                <p aria-hidden="true">{slide.alt}</p>
+              </li>
+            {/for}
+          </ul>
+          <button class="carousel-nav carousel-next" type="button" aria-label="{t.mediaNext}"><span aria-hidden="true">→</span></button>
+        </div>
+        <ul class="carousel-thumbs">
+          {#for slide in gallery.slides}
+            <li><button type="button" aria-label="{t.mediaShow} {slide_count}"><img src="{slide.thumbnail}" alt="" loading="lazy">{#if slide.video}<span class="carousel-play" aria-hidden="true">▶</span>{/if}</button></li>
+          {/for}
+        </ul>
+      </dialog>
+    {/if}
+  {/if}
+  {#if project.play}
+    <dialog id="game-{project.id}" class="game" aria-labelledby="game-title-{project.id}" data-src="{project.play}" data-frame="{t.playFrame} {project.title}">
+      <div class="carousel-top">
+        <h3 id="game-title-{project.id}">{project.title}</h3>
+        <div class="game-actions">
+          <button class="game-fullscreen" type="button">{#include partials/icons/fullscreen /} {t.playFullscreen}</button>
+          <a class="game-tab" href="{project.play}" target="_blank" rel="noopener">{#include partials/icons/new-tab /} {t.playNewTab}{#include partials/new-tab /}</a>
+          <form method="dialog">
+            <button class="carousel-close" aria-label="{t.close}">{#include partials/icons/close /}</button>
+          </form>
+        </div>
+      </div>
+      <div class="game-stage"></div>
+      <ul class="game-controls" aria-label="{t.playControls}">
+        {#for control in project.controls}
+          <li>{#for key in control.keys}<kbd>{key}</kbd>{#if key_hasNext} {t.playOr} {/if}{/for} {control.action}</li>
+        {/for}
+      </ul>
+    </dialog>
+  {/if}
+</article>
+{/let}

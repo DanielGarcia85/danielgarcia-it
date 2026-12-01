@@ -1,0 +1,54 @@
+/*
+  web/_footer.scss
+  danielgarcia.it — The footer of every page
+  ───────────────────────────────────────────────────────────────────────────
+  Rules of docs/visual-direction.md ("Footer"). A dark band across the whole
+  width, in the colors of the console, under a thick accent rule, in small
+  text, on one line: the source code of the site on the left; the privacy
+  page and the copyright on the right; under the source code, the version
+  and the day of the build, in the mono font. On a phone, the parts stack. Markup: templates/partials/footer.html.
+*/
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-top: 48px;
+  padding-block: 24px 32px;
+  background: var(--console);
+  border-top: 4px solid var(--accent-fill);
+  color: var(--console-out);
+  font-size: 0.9375rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer a {
+  color: var(--console-ink);
+}
+
+.footer-code {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Version and day of the build: the mono font of the terminals, smaller */
+.footer-version {
+  font-family: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  font-size: 0.8125rem;
+}
+
+.footer-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+footer a:hover {
+  color: var(--console-command);
+}

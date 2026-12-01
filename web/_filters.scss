@@ -1,0 +1,352 @@
+/*
+  web/_filters.scss
+  danielgarcia.it — Filters of the projects page
+  ───────────────────────────────────────────────────────────────────────────
+  Five compact buttons (15 px text) on the right of the title from 1000 px
+  wide, under it below; they stay under the header while the page scrolls.
+  Each opens a panel with a search field and its values: the frequent ones
+  first, a thin line, then the others. Under the buttons, the tags of the
+  chosen values, the number of projects shown and the button that clears
+  them. Hidden without JavaScript.
+  Markup: templates/partials/projects-page.html; script: web/project-filters.js.
+*/
+
+/*
+  The title, then the bar: the filters, and under them the status of the
+  choice. From 1000 px wide the bar moves up onto the line of the title,
+  the filters on the right, at its top; a margin under the bar makes up for
+  the rest of the height of the title, so that the projects start under it
+  as before. The title stays above the bar (z-index), so that it is not
+  covered while it scrolls away, and only as wide as its text, so that it
+  does not cover the filters. Narrower, the filters go under the title, on
+  the left.
+*/
+.projects-title {
+  position: relative;
+  z-index: 7;
+  width: fit-content;
+  margin: 0;
+}
+
+.projects-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 12px;
+}
+
+.projects-bar .filter-status {
+  align-self: stretch;
+}
+
+@media (min-width: 1000px) {
+  .projects-bar {
+    /* Height of the title: one line at 1.2; of the bar: padding, one line of buttons (text, padding, border), padding */
+    --title-line: calc(1.2 * clamp(2.5rem, 4.6vw, 4.5rem));
+    --filters-line: calc(14px + 0.8333rem * 1.3 + 10px + 4px + 2px);
+
+    align-items: flex-end;
+    margin-top: calc(-1 * var(--title-line));
+    margin-bottom: max(0px, calc(var(--title-line) - var(--filters-line)));
+  }
+
+  /*
+    The tags of the choice go under the filters, on the right, in the width
+    the title leaves free, so that they never cover it; the bar is then
+    higher than the title, and the margin under it no longer needed.
+  */
+  .projects-bar .filter-status {
+    align-self: flex-end;
+    justify-content: flex-end;
+    max-width: 70%;
+    margin: 10px 0 6px;
+  }
+
+  .projects-bar:has(.filter-status:not([hidden])) {
+    margin-bottom: 0;
+  }
+}
+
+/*
+  Sticky bar: it stays under the header while the projects scroll, with the
+  color of the page over the cards that pass under it, and the title of
+  each group stays under the bar until the end of its group, as on the home
+  page. web/project-filters.js sets --bar-height, the height of the bar,
+  which grows with the tags of the choice. Same conditions as the titles of
+  the home page (web/_sections.scss): not on a phone, nor when the header
+  scrolls with the page. A link or the focus stops under the bar and the
+  title of the group (WCAG 2.4.11).
+*/
+@media (min-width: 761px) and (min-height: 501px) {
+  html.js:has(.projects-bar) {
+    scroll-padding-top: calc(var(--header-height) + var(--bar-height, 46px) + var(--title-height) + 16px);
+  }
+
+  /* The bar itself is always in view: its buttons and fields take only the header into account */
+  .js .projects-bar :is(button, input) {
+    scroll-margin-top: calc(-1 * (var(--bar-height, 46px) + var(--title-height) + 16px));
+  }
+
+  .js .projects-bar {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 6;
+    padding-bottom: 2px;
+    background: var(--paper);
+  }
+
+  .js .projects-bar ~ section > h2 {
+    position: sticky;
+    top: calc(var(--header-height) + var(--bar-height, 46px));
+    z-index: 5;
+    margin-top: -12px;
+    padding-top: 12px;
+    background: var(--paper);
+  }
+}
+
+/*
+  From 1200 px wide, room enough for a group title and the filters on one
+  line: the title of the group sticks right under the header, as on the
+  home page, and the filters stay on its line, on the right. The bar is
+  then clear (only the filters and the tags have the color of the page)
+  and lets the clicks through; when the tags make the bar higher than the
+  title of the group, the title grows by the difference (padding above its
+  rule), so that the tags stay above the rule and the cards pass under both.
+*/
+@media (min-width: 1200px) and (min-height: 501px) {
+  html.js:has(.projects-bar) {
+    scroll-padding-top: calc(var(--header-height) + max(var(--bar-height, 46px), var(--title-height)) + 16px);
+  }
+
+  .js .projects-bar :is(button, input) {
+    scroll-margin-top: calc(-1 * (max(var(--bar-height, 46px), var(--title-height)) + 16px));
+  }
+
+  .js .projects-bar {
+    padding-bottom: 0;
+    background: none;
+    pointer-events: none;
+  }
+
+  .js .projects-bar > * {
+    background: var(--paper);
+    pointer-events: auto;
+  }
+
+  .js .projects-bar ~ section > h2 {
+    top: var(--header-height);
+    padding-bottom: calc(12px + max(0px, var(--bar-height, 46px) - var(--title-height)));
+  }
+}
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+  padding-top: 14px;
+}
+
+.project-filters[hidden],
+.filter-status[hidden],
+.card[hidden],
+main section[hidden] {
+  display: none;
+}
+
+.filter {
+  position: relative;
+}
+
+.filter-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8333rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+/* Arrow of the button */
+.filter-button::after {
+  content: "";
+  margin-top: 4px;
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+}
+
+.filter-button[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Number of chosen values in the list */
+.filter-badge {
+  min-width: 18px;
+  padding: 0 5px;
+  background: var(--accent-fill);
+  color: var(--on-accent-fill);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.filter-badge[hidden] {
+  display: none;
+}
+
+.filter-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  width: 290px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent-fill);
+  background: var(--paper);
+  box-shadow: 0 12px 32px var(--shadow);
+}
+
+.filter-panel input[type="search"] {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 9px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8333rem;
+}
+
+.filter-panel ul {
+  max-height: 260px;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.filter-panel li {
+  font-size: 0.8333rem;
+}
+
+.filter-panel li[hidden] {
+  display: none;
+}
+
+.filter-panel label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.filter-panel input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent-fill);
+}
+
+.filter-panel mark {
+  padding: 0;
+  background: var(--name-tint);
+  color: var(--ink);
+}
+
+.filter-total {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* A value that would leave no project */
+.filter-empty label {
+  color: var(--muted);
+  cursor: default;
+}
+
+/* The line between the frequent values and the others */
+.filter-separator {
+  margin: 5px 0;
+  border-top: 1px solid var(--line);
+}
+
+.filter-none {
+  padding: 6px 4px;
+  color: var(--muted);
+}
+
+/* Tags of the chosen values, number of projects shown, button that clears them */
+.filter-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 8px;
+  font-size: 0.8333rem;
+}
+
+.filter-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border: 0;
+  background: var(--name-tint);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.filter-tag b {
+  color: var(--muted);
+}
+
+.filter-tag::after {
+  content: "×";
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.filter-count {
+  margin: 0 0 0 6px;
+  color: var(--muted);
+}
+
+.filter-clear {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .filter-panel {
+    right: auto;
+    left: 0;
+    width: min(290px, calc(100vw - 32px));
+  }
+}

@@ -23,7 +23,7 @@
     <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
     <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
     <quarkus.platform.version>3.40.1.2</quarkus.platform.version>
-    <roq.version>2.2.0</roq.version>
+    <roq.version>2.2.1</roq.version>
     <!-- Maven plugin versions, kept up to date by Dependabot -->
     <compiler-plugin.version>3.16.0</compiler-plugin.version>
     <surefire-plugin.version>3.6.1</surefire-plugin.version>
@@ -56,6 +56,13 @@
       <version>${roq.version}</version>
       <scope>test</scope>
     </dependency>
+    <!-- Tests: API of the listener that counts the tests (TestCountListener),
+         version set by the Quarkus platform BOM -->
+    <dependency>
+      <groupId>org.junit.platform</groupId>
+      <artifactId>junit-platform-launcher</artifactId>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
@@ -82,6 +89,10 @@
           <systemPropertyVariables>
             <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
             <maven.home>${maven.home}</maven.home>
+            <!-- Where TestCountListener writes the number of tests, and the
+                 -Dtest filter of the run, which stops it from writing -->
+            <danielgarcia.tests.file>${project.basedir}/data/tests.yml</danielgarcia.tests.file>
+            <danielgarcia.tests.filter>${test}</danielgarcia.tests.filter>
           </systemPropertyVariables>
         </configuration>
       </plugin>

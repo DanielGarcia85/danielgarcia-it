@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!--
+  public/jeux/skyburst/index.html
+  danielgarcia.it — SkyBurst, the game, playable in the browser
+  ─────────────────────────────────────────────────────────────────────────────
+  The Web build of the Unity project (Build/, made with Unity 6000.2, Web
+  platform, compression disabled: the image of the site compresses it once,
+  see the Dockerfile), shown in its own page: in a dialog of the projects page
+  (an iframe, web/game.js) or alone in a tab. The page has no text but the
+  message shown if the game cannot start, in both languages: the same page
+  serves both. Script: jouer.js; style: jouer.css. Nothing loads from another
+  site; Nginx allows WebAssembly for this folder only (nginx.conf).
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>SkyBurst</title>
+  <link rel="stylesheet" href="jouer.css">
+</head>
+<body>
+  <canvas id="game" tabindex="-1" aria-label="SkyBurst"></canvas>
+  <progress class="game-progress" max="1" value="0" aria-label="Chargement / Loading"></progress>
+  <div class="game-error" hidden>
+    <p>Le jeu n’a pas pu démarrer dans ce navigateur. <span lang="en">The game could not start in this browser.</span></p>
+    <p class="game-webgl" hidden>WebGL 2 n’est pas disponible : il est peut-être désactivé dans les réglages du navigateur ou par une extension. <span lang="en">WebGL 2 is not available: it may be turned off in the settings of the browser or by an extension.</span></p>
+    <p><code class="game-reason"></code></p>
+  </div>
+  <script src="Build/SkyBurst_Web.loader.js"></script>
+  <script src="jouer.js"></script>
+</body>
+</html>

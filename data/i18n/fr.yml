@@ -4,8 +4,139 @@
 # Texts shared by every page, read by templates/layouts/page.html through
 # cdi:i18n. en.yml has exactly the same keys. Page content stays in content/.
 
-# Job title, shown after the name in the browser tab
-role: "Développeur Full Stack & DevOps"
-
 # Accessible name of the language switch, read aloud by screen readers
 languageSwitch: "Langue"
+
+# Theme button of the header: visible text (the theme it switches to) and
+# accessible name, read aloud by screen readers
+themeDark: "Sombre"
+themeDarkLabel: "Passer au thème sombre"
+themeLight: "Clair"
+themeLightLabel: "Passer au thème clair"
+
+# Header: link that skips to the content, accessible name of the menu, first
+# entry of the menu, address of the home page (target of the menu entries)
+skipLink: "Aller au contenu"
+mainMenu: "Menu principal"
+profile: "Profil"
+homeUrl: "/"
+
+# Profile of the home page: alternative text of the photo, and the folder of
+# the projects in the console (ls projets/)
+profilePhoto: "Portrait de Daniel Garcia"
+consoleProjects: "projets"
+
+# Tooltip of the badge of the number of tests, in a highlight of a project
+liveCount: "Nombre de tests du dernier build"
+
+# Menu entry of the panel "About this site", and address of the About page
+about: "À propos"
+aboutUrl: "/a-propos/"
+
+# Button of small screens that opens the menu
+menu: "Menu"
+
+# Label of the button that opens the CV in PDF
+cv: "CV (PDF)"
+
+# Label of the e-mail button in the compact profile of the header (the large profile shows the address)
+email: "E-mail"
+
+# Read by screen readers after a link that opens in a new tab
+newTab: "(nouvel onglet)"
+
+# Title of the projects section of the home page
+projects: "Projets"
+
+# Labels of the links of a project card
+code: "Code"
+site: "Site"
+
+# Labels of the details of a project, shown in its dialog
+open: "Détails"
+close: "Fermer"
+frame: "Cadre"
+client: "Mandant"
+role: "Rôle"
+completed: "Réalisé"
+grade: "Note"
+overview: "Présentation"
+highlights: "Points forts"
+skills: "Compétences"
+stack: "Technologies"
+download: "Télécharger"
+# Tooltip of a download not ready yet, its button shown disabled
+downloadSoon: "Bientôt disponible"
+play: "Jouer"
+
+# Titles of the two groups of the projects page
+featuredProjects: "Projets principaux"
+otherProjects: "Autres projets"
+
+# Filters of the projects page: accessible name of the group, text when a search
+# finds nothing, button that removes every filter, start of the accessible name
+# of a filter tag, and the number of projects shown ({n} shown, {total} in all):
+# one project, none, several
+filters: "Filtrer les projets"
+filterNoResult: "Aucun résultat"
+filterClear: "Tout effacer"
+filterRemove: "Retirer le filtre"
+filterCountOne: "1 projet sur {total}"
+filterCountNone: "Aucun projet sur {total}"
+filterCountMany: "{n} projets sur {total}"
+
+# Images of a project: button under the main image (%n is the number of the
+# others; a single one; with a video), arrows and thumbnails of the carousel
+mediaMore: "Voir les %n autres images"
+mediaMoreOne: "Voir l’autre image"
+mediaMoreVideo: "Voir les %n autres, dont une vidéo"
+mediaPrevious: "Image précédente"
+mediaNext: "Image suivante"
+mediaShow: "Afficher l’image"
+
+# Game of a project, played in a dialog: full screen button, link to the game
+# alone in a tab, accessible name of the frame of the game (followed by its name),
+# accessible name of the list of its commands, word between two keys of a command
+playFullscreen: "Plein écran"
+playNewTab: "Ouvrir dans un onglet"
+playControls: "Commandes du jeu"
+playOr: "ou"
+playFrame: "Jeu"
+
+# Link from the projects section of the home page to the projects page
+allProjects: "Voir tous les projets"
+allProjectsUrl: "/projets/"
+
+# Career section of the home page
+career: "Parcours"
+experience: "Expérience professionnelle"
+period: "Période"
+present: "aujourd’hui"
+tasks: "Tâches"
+education: "Formation"
+certifications: "Certifications"
+obtained: "Obtenu"
+training: "Voir la formation"
+languages: "Langues"
+
+# Label of a place in the facts of a large card of the career
+location: "Lieu"
+
+# Footer: link to the source code of the site, link to the privacy page
+siteSource: "Code source du site"
+# Version of the site in the footer: before the tag of the image, before the
+# day of the build, and the text without a version (locally, in the tests)
+version: "Version"
+builtOn: "construite le"
+noVersion: "Version de développement"
+privacy: "Confidentialité"
+privacyUrl: "/confidentialite/"
+
+# Line that opens a folded terminal on the About page
+terminal: "Voir dans le terminal"
+
+# Before the links to the diagrams at the end of a section of the About page: one, several
+diagram: "Schéma (en anglais) :"
+diagrams: "Schémas (en anglais) :"
+# Accessible name of the diagram in its dialog, which zooms it in or fits it on a click
+diagramZoom: "Agrandir le schéma ou l’ajuster à la fenêtre"

@@ -8,8 +8,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.YearMonth;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import jakarta.inject.Inject;
@@ -26,7 +28,8 @@ import io.quarkus.test.junit.QuarkusTest;
  * Each record already checks its own dates, and a project its own addresses, when
  * Roq builds it. These tests check what a single record cannot see: both languages,
  * the same entries in each, the length of the summaries, the order of the entries
- * (for the projects, only the featured ones) and the identifiers of the projects.
+ * (for the projects, only the featured ones), the identifiers of the projects and
+ * the filters of the projects page.
  * One test also makes sure that the address check of a project really rejects a
  * wrong address.
  */
@@ -77,6 +80,7 @@ class CareerTest {
             assertEquals(a.obtained(), b.obtained(), "certification " + i + ": obtained");
             assertEquals(a.highlights().size(), b.highlights().size(), "certification " + i + ": highlights");
             assertEquals(a.skills().size(), b.skills().size(), "certification " + i + ": skills");
+            assertEquals(a.site(), b.site(), "certification " + i + ": site");
         }
         for (int i = 0; i < fr.projects().size(); i++) {
             Project a = fr.projects().get(i);
@@ -89,6 +93,7 @@ class CareerTest {
             assertEquals(a.site(), b.site(), "project " + a.id() + ": site");
             assertEquals(a.repository(), b.repository(), "project " + a.id() + ": repository");
             assertEquals(a.download(), b.download(), "project " + a.id() + ": download");
+            assertEquals(a.downloadSoon(), b.downloadSoon(), "project " + a.id() + ": downloadSoon");
             assertEquals(a.highlights().size(), b.highlights().size(), "project " + a.id() + ": highlights");
             assertEquals(a.skills().size(), b.skills().size(), "project " + a.id() + ": skills");
             assertEquals(a.stack(), b.stack(), "project " + a.id() + ": stack");
@@ -160,16 +165,103 @@ class CareerTest {
     }
 
     @Test
+    void bothLanguagesHaveTheSameFilters() {
+        List<FilterGroup> fr = career.get("fr").filters();
+        List<FilterGroup> en = career.get("en").filters();
+        assertEquals(ProjectFilters.KEYS, fr.stream().map(FilterGroup::key).toList(), "fr: filters");
+        assertEquals(ProjectFilters.KEYS, en.stream().map(FilterGroup::key).toList(), "en: filters");
+        for (List<FilterGroup> groups : List.of(fr, en)) {
+            assertEquals(groups.size(), groups.stream().map(FilterGroup::param).distinct().count(), "filter parameter used twice");
+        }
+    }
+
+    @Test
+    void projectsHaveTheSameFilterValuesInBothLanguages() {
+        List<Project> fr = career.get("fr").projects();
+        List<Project> en = career.get("en").projects();
+        Map<String, String> frToEn = new HashMap<>();
+        Map<String, String> enToFr = new HashMap<>();
+        for (int i = 0; i < fr.size(); i++) {
+            ProjectFilters a = fr.get(i).filtersOrNone();
+            ProjectFilters b = en.get(i).filtersOrNone();
+            String id = fr.get(i).id();
+            assertNotNull(fr.get(i).filters(), id + ": no filters");
+            assertFalse(a.domain().isEmpty(), id + ": no domain");
+            for (String key : ProjectFilters.KEYS) {
+                if (key.equals("domain")) {
+                    assertEquals(a.domain().size(), b.domain().size(), id + ": domains");
+                    for (int v = 0; v < a.domain().size(); v++) {
+                        String was = frToEn.putIfAbsent(a.domain().get(v), b.domain().get(v));
+                        assertTrue(was == null || was.equals(b.domain().get(v)), id + ": domain " + a.domain().get(v) + " translated twice");
+                        was = enToFr.putIfAbsent(b.domain().get(v), a.domain().get(v));
+                        assertTrue(was == null || was.equals(a.domain().get(v)), id + ": domain " + b.domain().get(v) + " translated twice");
+                    }
+                } else {
+                    assertEquals(a.values(key), b.values(key), id + ": " + key);
+                }
+            }
+        }
+    }
+
+    @Test
+    void filterValuesHaveDistinctAddressWords() {
+        for (String language : List.of("fr", "en")) {
+            for (Filter filter : career.filters(language)) {
+                Set<String> slugs = new HashSet<>();
+                for (Filter.Value value : filter.values()) {
+                    assertTrue(slugs.add(value.slug()), language + ": " + filter.key() + ": address word used twice: " + value.slug());
+                }
+            }
+        }
+    }
+
+    @Test
+    void frequentFilterValuesComeFirst() {
+        for (Filter filter : career.filters("fr")) {
+            List<Filter.Value> values = filter.values();
+            long separators = values.stream().filter(Filter.Value::separatorBefore).count();
+            boolean frequent = !values.isEmpty() && values.get(0).total() >= 2;
+            boolean rare = values.stream().anyMatch(value -> value.total() < 2);
+            assertEquals(frequent && rare ? 1 : 0, separators, filter.key() + ": separators");
+            for (int i = 1; i < values.size(); i++) {
+                assertFalse(values.get(i).total() > values.get(i - 1).total(), filter.key() + ": " + values.get(i).label() + " out of order");
+            }
+        }
+    }
+
+    @Test
+    void filterAddressWordsAreReadable() {
+        assertEquals("csharp", Filter.slug("C#"));
+        assertEquals("net", Filter.slug(".NET"));
+        assertEquals("ci-cd", Filter.slug("CI/CD"));
+        assertEquals("donnees-et-bi", Filter.slug("Données et BI"));
+        assertEquals("spatie-laravel-permission", Filter.slug("spatie/laravel-permission"));
+    }
+
+    @Test
     void projectAddressWithoutHttpsIsRejected() {
         assertThrows(IllegalArgumentException.class, () -> new Project("test", "Test", "frame", null, "role",
                 "2026-01", null, false, "summary", "", List.of(), List.of(), List.of(),
-                null, "http://github.com/DanielGarcia85/test", null));
+                null, "http://github.com/DanielGarcia85/test", null, false, null, null, null, null));
+    }
+
+    @Test
+    void gameOutsideThisSiteOrWithoutControlsIsRejected() {
+        assertThrows(IllegalArgumentException.class, () -> new Project("test", "Test", "frame", null, "role",
+                "2026-01", null, false, "summary", "", List.of(), List.of(), List.of(),
+                null, null, null, false, "https://example.com/game/",
+                List.of(new Control(List.of("W"), "climb")), null, null));
+        assertThrows(IllegalArgumentException.class, () -> new Project("test", "Test", "frame", null, "role",
+                "2026-01", null, false, "summary", "", List.of(), List.of(), List.of(),
+                null, null, null, false, "/jeux/test/", null, null, null));
     }
 
     private static void assertSummary(String summary, String entry) {
         assertNotNull(summary, entry + ": no summary");
         assertFalse(summary.isBlank(), entry + ": empty summary");
-        assertTrue(summary.length() <= SUMMARY_MAX_LENGTH,
+        // The length the reader sees: without the Markdown signs (*, `) of a summary that highlights a tool
+        String visible = summary.replaceAll("[*`]", "");
+        assertTrue(visible.length() <= SUMMARY_MAX_LENGTH,
                 entry + ": summary longer than " + SUMMARY_MAX_LENGTH + " characters");
     }
 

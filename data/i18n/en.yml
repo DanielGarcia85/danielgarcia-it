@@ -4,8 +4,139 @@
 # Texts shared by every page, read by templates/layouts/page.html through
 # cdi:i18n. fr.yml has exactly the same keys. Page content stays in content/.
 
-# Job title, shown after the name in the browser tab
-role: "Full Stack & DevOps Developer"
-
 # Accessible name of the language switch, read aloud by screen readers
 languageSwitch: "Language"
+
+# Theme button of the header: visible text (the theme it switches to) and
+# accessible name, read aloud by screen readers
+themeDark: "Dark"
+themeDarkLabel: "Switch to the dark theme"
+themeLight: "Light"
+themeLightLabel: "Switch to the light theme"
+
+# Header: link that skips to the content, accessible name of the menu, first
+# entry of the menu, address of the home page (target of the menu entries)
+skipLink: "Skip to content"
+mainMenu: "Main menu"
+profile: "Profile"
+homeUrl: "/en/"
+
+# Profile of the home page: alternative text of the photo, and the folder of
+# the projects in the console (ls projects/)
+profilePhoto: "Portrait of Daniel Garcia"
+consoleProjects: "projects"
+
+# Tooltip of the badge of the number of tests, in a highlight of a project
+liveCount: "Number of tests of the last build"
+
+# Menu entry of the panel "About this site", and address of the About page
+about: "About"
+aboutUrl: "/en/about/"
+
+# Button of small screens that opens the menu
+menu: "Menu"
+
+# Label of the button that opens the CV in PDF
+cv: "Resume (PDF)"
+
+# Label of the e-mail button in the compact profile of the header (the large profile shows the address)
+email: "Email"
+
+# Read by screen readers after a link that opens in a new tab
+newTab: "(new tab)"
+
+# Title of the projects section of the home page
+projects: "Projects"
+
+# Labels of the links of a project card
+code: "Code"
+site: "Website"
+
+# Labels of the details of a project, shown in its dialog
+open: "Details"
+close: "Close"
+frame: "Context"
+client: "Client"
+role: "Role"
+completed: "Built"
+grade: "Grade"
+overview: "Overview"
+highlights: "Highlights"
+skills: "Skills"
+stack: "Technologies"
+download: "Download"
+# Tooltip of a download not ready yet, its button shown disabled
+downloadSoon: "Coming soon"
+play: "Play"
+
+# Titles of the two groups of the projects page
+featuredProjects: "Main projects"
+otherProjects: "Other projects"
+
+# Filters of the projects page: accessible name of the group, text when a search
+# finds nothing, button that removes every filter, start of the accessible name
+# of a filter tag, and the number of projects shown ({n} shown, {total} in all):
+# one project, none, several
+filters: "Filter the projects"
+filterNoResult: "No result"
+filterClear: "Clear all"
+filterRemove: "Remove the filter"
+filterCountOne: "1 of {total} projects"
+filterCountNone: "None of the {total} projects"
+filterCountMany: "{n} of {total} projects"
+
+# Images of a project: button under the main image (%n is the number of the
+# others; a single one; with a video), arrows and thumbnails of the carousel
+mediaMore: "See the %n other images"
+mediaMoreOne: "See the other image"
+mediaMoreVideo: "See the %n others, including a video"
+mediaPrevious: "Previous image"
+mediaNext: "Next image"
+mediaShow: "Show image"
+
+# Game of a project, played in a dialog: full screen button, link to the game
+# alone in a tab, accessible name of the frame of the game (followed by its name),
+# accessible name of the list of its commands, word between two keys of a command
+playFullscreen: "Full screen"
+playNewTab: "Open in a tab"
+playControls: "Game controls"
+playOr: "or"
+playFrame: "Game"
+
+# Link from the projects section of the home page to the projects page
+allProjects: "See all projects"
+allProjectsUrl: "/en/projects/"
+
+# Career section of the home page
+career: "Career"
+experience: "Professional experience"
+period: "Period"
+present: "present"
+tasks: "Tasks"
+education: "Education"
+certifications: "Certifications"
+obtained: "Obtained"
+training: "See the training"
+languages: "Spoken languages"
+
+# Label of a place in the facts of a large card of the career
+location: "Location"
+
+# Footer: link to the source code of the site, link to the privacy page
+siteSource: "Source code of this site"
+# Version of the site in the footer: before the tag of the image, before the
+# day of the build, and the text without a version (locally, in the tests)
+version: "Version"
+builtOn: "built on"
+noVersion: "Development version"
+privacy: "Privacy"
+privacyUrl: "/en/privacy/"
+
+# Line that opens a folded terminal on the About page
+terminal: "Show in the terminal"
+
+# Before the links to the diagrams at the end of a section of the About page: one, several
+diagram: "Diagram:"
+diagrams: "Diagrams:"
+# Accessible name of the diagram in its dialog, which zooms it in or fits it on a click
+diagramZoom: "Zoom the diagram in, or fit it to the window"
