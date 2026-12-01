@@ -5,18 +5,21 @@
   Five compact buttons (15 px text) on the right of the title from 1000 px
   wide, under it below; they stay under the header while the page scrolls.
   Each opens a panel with a search field and its values: the frequent ones
-  first, a thin line, then the others. Under the buttons, the tags of the chosen values, the number of
-  projects shown and the button that clears them. Hidden without JavaScript.
+  first, a thin line, then the others. Under the buttons, the tags of the
+  chosen values, the number of projects shown and the button that clears
+  them. Hidden without JavaScript.
   Markup: templates/partials/projects-page.html; script: web/project-filters.js.
 */
 
 /*
   The title, then the bar: the filters, and under them the status of the
   choice. From 1000 px wide the bar moves up onto the line of the title,
-  the filters on the right, their bottom on the bottom of the title; the
-  title stays above the bar (z-index), so that it is not covered while it
-  scrolls away, and only as wide as its text, so that it does not cover the
-  filters. Narrower, the filters go under the title, on the left.
+  the filters on the right, at its top; a margin under the bar makes up for
+  the rest of the height of the title, so that the projects start under it
+  as before. The title stays above the bar (z-index), so that it is not
+  covered while it scrolls away, and only as wide as its text, so that it
+  does not cover the filters. Narrower, the filters go under the title, on
+  the left.
 */
 .projects-title {
   position: relative;

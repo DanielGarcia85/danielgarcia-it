@@ -9,7 +9,7 @@ import java.util.Objects;
  *
  * @param name        the full name, as on the CV
  * @param title       the job title, shown after the name in the browser tab and at the top of the home page
- * @param degree      the degree, shown under the title on the home page, followed by the location
+ * @param degree      the degree, kept for later: not shown on the site today
  * @param location    the city, never the postal address
  * @param email       the public e-mail address
  * @param github      the address of the GitHub profile

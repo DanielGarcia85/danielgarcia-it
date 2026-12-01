@@ -5,12 +5,13 @@
   Rules of docs/visual-direction.md ("Header"). At the top of the screen,
   68 px high, on one line: the compact profile on the left, then the menu and
   the language switch on the right, which never move. The compact profile
-  gives up its title, then its buttons, when the room gets short; under
-  910 px, the menu folds into a "Menu" button. Career opens a submenu of its
-  three parts. Markup: templates/partials/header.html. Behavior:
-  web/header.js (compact profile), web/menu.js (section being read),
-  web/menu-button.js (the "Menu" button), web/submenu.js (the submenu of
-  Career) and public/theme.js (theme button, and the class js on <html>).
+  gives up its title, then its buttons, then its photo, when the room gets
+  short (web/header.js); under 910 px, the menu folds into a "Menu" button.
+  Career opens a submenu of its three parts. Markup:
+  templates/partials/header.html. Behavior: web/header.js (compact profile),
+  web/menu.js (section being read), web/menu-button.js (the "Menu" button),
+  web/submenu.js (the submenu of Career) and public/theme.js (theme button,
+  and the class js on <html>).
 */
 
 /* A link to an anchor, or the focus, never ends up under the header (WCAG 2.4.11) */
@@ -33,7 +34,7 @@ header {
   white-space: nowrap;
 }
 
-/* Compact profile: name and title, then the GitHub, LinkedIn and CV buttons */
+/* Compact profile: photo, name and title, then the GitHub, LinkedIn, e-mail and CV buttons */
 #compact-profile {
   display: flex;
   align-items: center;

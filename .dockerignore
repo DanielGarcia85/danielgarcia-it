@@ -20,10 +20,10 @@
 !data
 !templates
 
-# Scripts bundled by the Web Bundler (dialogs of the projects)
+# Styles and scripts bundled by the Web Bundler
 !web
 
-# Files served as they are by Roq (the PDF of the CV)
+# Files served as they are by Roq (CV, images, diagrams, game, theme script)
 !public
 
 # Tests of the generated site, run during the build

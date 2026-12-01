@@ -14,7 +14,7 @@ import java.util.Objects;
  * @param id         the anchor of the section, in lower case, words joined by hyphens
  * @param title      the title of the section
  * @param paragraphs the paragraphs (Markdown), or none
- * @param items      the items of a list (plain text), or none
+ * @param items      the items of a list (Markdown), or none
  * @param groups     the groups of technologies, or none
  * @param terminal   the terminal under the text, or {@code null}
  * @param diagrams   the diagrams linked at the end of the section, or none

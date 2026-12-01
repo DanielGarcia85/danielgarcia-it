@@ -24,7 +24,7 @@ import it.danielgarcia.career.ProjectMedia;
  * <li>logo.svg, logo.webp or logo.png: the logo, on the card and in the large card;</li>
  * <li>principale.webp and principale-800.webp: the main image of the large card,
  * 1600 and 800 pixels wide;</li>
- * <li>carrousel/: the other images (.webp) and videos (.webm), in the order of their
+ * <li>carrousel/: the other images (.webp) and videos (.webm, .mp4), in the order of their
  * names (01-…, 02-…); a .webp with the same name as a video is its poster.</li>
  * </ul>
  * A project shown with other screens in each language puts the main image in
