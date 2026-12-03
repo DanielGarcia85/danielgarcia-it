@@ -18,6 +18,10 @@
   {! Home page (its title is the site title): name and job title. Other pages: page, then name. !}
   <title>{#if page.title == site.title}{page.title} — {contact.title}{#else}{page.title} — {site.title}{/if}</title>
   <meta name="description" content="{page.description}">
+  {! Site icon: SVG for current browsers, ICO for the others, PNG for the home screen of phones !}
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   {! Before the page is drawn: applies the theme chosen earlier, without a flash !}
   <script src="/theme.js"></script>
   {#bundle /}
