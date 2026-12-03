@@ -156,6 +156,7 @@ class SiteTest {
                 .body(containsString("id=\"menu\""))
                 .body(containsString("href=\"" + home + "#projects\""))
                 .body(containsString("<script src=\"/theme.js\"></script>"))
+                .body(containsString("<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">"))
                 .body(containsString("id=\"theme-switch\""))
                 .body(containsString("id=\"menu-button\""))
                 .body(containsString("href=\"" + home + "#certifications\""))
@@ -166,6 +167,13 @@ class SiteTest {
                 .body(containsString("href=\"" + privacy + "\""))
                 .body(containsString("target=\"_blank\" rel=\"noopener\">"))
                 .body(containsString("class=\"visually-hidden\""));
+    }
+
+    @Test
+    void iconsAreServed() {
+        for (String file : new String[] { "/favicon.ico", "/favicon.svg", "/apple-touch-icon.png" }) {
+            given().head(file).then().statusCode(200);
+        }
     }
 
     @Test
