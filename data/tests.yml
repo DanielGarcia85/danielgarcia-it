@@ -5,5 +5,5 @@
 # at the end of every ./mvnw verify where they all pass: do not edit by hand,
 # commit it with the rest. Read by src/main/java/it/danielgarcia/site/Tests.java
 # for the texts that quote it (%tests% and %skipped% in data/about, data/career).
-run: 50
+run: 51
 skipped: 1
