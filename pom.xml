@@ -26,7 +26,7 @@
     <roq.version>2.2.1</roq.version>
     <!-- Maven plugin versions, kept up to date by Dependabot -->
     <compiler-plugin.version>3.16.0</compiler-plugin.version>
-    <surefire-plugin.version>3.6.1</surefire-plugin.version>
+    <surefire-plugin.version>3.7.0</surefire-plugin.version>
   </properties>
 
   <dependencyManagement>
